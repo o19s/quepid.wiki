@@ -13,5 +13,5 @@ As of July 2019, Quepid is an open source project.   We're going to start consol
 * [Code of Conduct](https://github.com/o19s/quepid/blob/master/CODE_OF_CONDUCT.md) for the project
 
 ## Questions or need help?
-Check out our [Community]() for different ways of getting in touch.
+Check out our [Community](https://github.com/o19s/quepid/wiki/Community) for different ways of getting in touch.
 
