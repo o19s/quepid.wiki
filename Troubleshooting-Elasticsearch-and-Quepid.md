@@ -1,0 +1,22 @@
+## Connecting Elasticsearch to Quepid
+
+You will need to configure Elasticsearch to accept requests from the browser using [CORS](http://en.wikipedia.org/wiki/Cross-origin_resource_sharing). To enable CORS, add the following to elasticsearch's config file. Usually, this file is located near the elasticsearch executable at `config/elasticsearch.yml`.
+
+```yml
+http.cors:
+  enabled: true
+  allow-origin: /https?:\/\/localhost(:[0-9]+)?/
+```
+
+### Elasticsearch w/ Basic auth
+If you are using Basic Authentication, ie a URL in the format of `[http|https]://[username:password@][host][:port]/[collectionName]/_search` then you will need to add:	
+
+```yml
+http.cors:
+  enabled: true
+  allow-origin: /https?:\/\/localhost(:3000)?/
+  allow-credentials: true
+  allow-headers: "X-Requested-With, Content-Type, Content-Length, Authorization"
+```
+
+The last two lines allow for the authentication to happen via headers, which is the way Elasticsearch likes it.   Notice the `allow-origin` is set up to only allow access from port 3000.
