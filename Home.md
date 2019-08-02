@@ -1,0 +1,17 @@
+Welcome to **Quepid** - the open-source tool for improving your search. 
+
+This wiki is the main source of documentation for developers working with (or contributing to) the Snowplow project. x
+
+As of July 2019, Quepid is an open source project.   We're going to start consolidating some of the documentation that has been previously published in various places into this wiki, and we're looking for contributions as more people start deploying Quepid in different environments. If you are new to Quepid, the [Why Quepid](https://quepid.com/why-quepid/) page is a good place to start!
+
+## Where to learn more about Quepid
+* [Quepid Marketing Site](https://quepid.com/), especially the [Support page](https://quepid.com/support/) which has some tutorial videos.
+* [How to Use Quepid](https://quepid.com/docs/)
+* [Project README](https://github.com/o19s/quepid/blob/master/README.md)
+* [Deployment Documentation](https://github.com/o19s/quepid/blob/master/DEPLOY.md), still fairly bare bones
+* [Changelog](https://github.com/o19s/quepid/blob/master/CHANGELOG.md)
+* [Code of Conduct](https://github.com/o19s/quepid/blob/master/CODE_OF_CONDUCT.md) for the project
+
+## Questions or need help?
+Check out our [Community]() for different ways of getting in touch.
+
