@@ -1,0 +1,18 @@
+## Connecting Solr to Quepid
+
+Quepid talks to Solr using the JSONP method, which basically means sending a big JSON request wrapped in some Ajax.  It's not as reliable as using CORS, but avoids having to enable CORS in Solr.  Your Solr should be ready out of the box!
+
+### Solr w/ Basic auth
+If you are using Basic Authentication, ie a URL in the format of `[http|https]://[username:password@][host][:port]/solr/[collectionName]/select` then you will be prompted by your browser to authenticate.  Otherwise there isn't anything in Quepid to be done to support this.
+
+### Demo Solr Indexes with the TMDB dataset
+We now have a number of different versions of Solr deployed with the same TMDB dataset, as well as some others, which is useful if you have a new feature that you want to make sure is backwards compatible.
+
+ * http://quepid-solr.dev.o19s.com:8985/solr/tmdb/select is Solr 8.2
+ * http://quepid-solr.dev.o19s.com:8985/solr/statedecoded/select is Solr 8.2
+ * http://quepid-solr.dev.o19s.com:8985/solr/icecat/select is Solr 8.2 + Querqy
+ * http://quepid-solr.dev.o19s.com:8983/solr/tmdb/select is Solr 7.2
+ * http://quepid-solr.dev.o19s.com:8983/solr/statedecoded/select is Solr 7.2
+ * http://quepid-solr.dev.o19s.com:8983/solr/icecat/select is Solr 7.2 + Querqy
+ * http://quepid-solr.dev.o19s.com:8984/solr/tmdb/select is Solr 6.6.5
+ * http://quepid-solr.dev.o19s.com:8984/solr/statedecoded/select is Solr 6.6.5
