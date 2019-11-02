@@ -15,4 +15,4 @@ We now have a number of different versions of Solr deployed with the same TMDB d
  * http://quepid-solr.dev.o19s.com:8983/solr/statedecoded/select?q=*:* is Solr 7.2
  * http://quepid-solr.dev.o19s.com:8983/solr/icecat/select?q=samsung is Solr 7.2 + Querqy
  * http://quepid-solr.dev.o19s.com:8984/solr/tmdb/select?q=*:* is Solr 6.6.5
- * http://quepid-solr.dev.o19s.com:8984/solr/statedecoded/select?q=samsung is Solr 6.6.5
+ * http://quepid-solr.dev.o19s.com:8984/solr/statedecoded/select?q=*:* is Solr 6.6.5
