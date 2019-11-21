@@ -16,3 +16,6 @@ We now have a number of different versions of Solr deployed with the same TMDB d
  * http://quepid-solr.dev.o19s.com:8983/solr/icecat/select?q=samsung is Solr 7.2 + Querqy
  * http://quepid-solr.dev.o19s.com:8984/solr/tmdb/select?q=goonies is Solr 6.6.5
  * http://quepid-solr.dev.o19s.com:8984/solr/statedecoded/select?q=legal is Solr 6.6.5
+
+### Highlighting of Results in Quepid Results Page
+Quepid by default tries to be smart with how it handles the fields returned.  If you are searching on a field, then it automatically creates a snippet of the field using highlighting.   If you aren't searching on the field, then it returns the entire field.  You can pass in `hl` parameters as part of your query to tweak the behaviors.
