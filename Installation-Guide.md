@@ -63,7 +63,7 @@ You can use `docker-compose` to manage the lifecycle of Quepid. Some useful comm
 ### Stop Quepid:
 
 ``` sh
-$ sudo docker-compose -f docker-compose.prod.yml stop
+$ docker-compose -f docker-compose.prod.yml stop
 Stopping nginx              ... done
 Stopping harbor-portal      ... done
 Stopping harbor-jobservice  ... done
@@ -72,7 +72,7 @@ Stopping harbor-jobservice  ... done
 ### Restart Quepid after Stopping:
 
 ``` sh
-$ sudo docker-compose -f docker-compose.prod.yml start
+$ docker-compose -f docker-compose.prod.yml start
 Starting log         ... done
 Starting registry    ... done
 Starting registryctl ... done
