@@ -52,9 +52,9 @@ The installation procedure involves the following steps:
 
 1. Download the `docker-compose.prod.yml` file via `wget https://raw.githubusercontent.com/o19s/quepid/master/docker-compose.prod.yml`
 2. Configure the **docker-compose.prod.yml** file to customize any settings.
-3. Run `docker-compose -f docker-compose.prod.yml pull ` to download all images required.
-3. Run `docker-compose -f docker-compose.prod.yml run -rm app bin/rake db:setup
-3. Run `docker-compose -f docker-compose.prod.yml up -d ` to start Quepid.
+3. Run `docker-compose -f docker-compose.prod.yml pull` to download all images required.
+3. Run `docker-compose -f docker-compose.prod.yml run -rm app bin/rake db:setup`
+3. Run `docker-compose -f docker-compose.prod.yml up -d` to start Quepid.
 
 ## Managing Quepid Lifecycle
 
