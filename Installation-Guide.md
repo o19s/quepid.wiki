@@ -16,10 +16,6 @@ _This page is a work in progress, so please provide your details on how you run 
 
 # Manual Install
 
-Ensure that you have MySQL 5.6 or better installed.
-
-Assuming MySQL is running, run:
-
 _ Need contributions _
 
 # Docker Compose based Install
@@ -41,20 +37,19 @@ Quepid requires that the following ports be open on the target host.
 
 |Port|Protocol|Description|
 |---|---|---|
-|443|HTTPS|Quepid app and core API accept HTTPS requests on this port. You can change this port in the configuration file.|
-|80|HTTP|Quepid app and core API accept HTTP requests on this port. You can change this port in the configuration file.|
-
-_TODO: Confirm the above ports, figure out SSL????_
+|80|HTTP|Quepid app and core API accept HTTP requests on this port. You can change this port in the `docker-compose.yml` file.|
 
 ## Installation Procedure
 
 The installation procedure involves the following steps:
 
-1. Download the `docker-compose.prod.yml` file via `wget https://raw.githubusercontent.com/o19s/quepid/master/docker-compose.prod.yml`
-2. Configure the **docker-compose.prod.yml** file to customize any settings.
-3. Run `docker-compose -f docker-compose.prod.yml pull` to download all images required.
-3. Run `docker-compose -f docker-compose.prod.yml run -rm app bin/rake db:setup`
-3. Run `docker-compose -f docker-compose.prod.yml up -d` to start Quepid.
+1. Download the production `docker-compose.prod.yml` template file via `wget https://raw.githubusercontent.com/o19s/quepid/master/docker-compose.prod.yml -O docker-compose.yml`
+2. Configure the **docker-compose.yml** file to customize the settings for your production environment.
+3. Run `docker-compose pull` to download all images required.
+3. Run `docker-compose up -d redis mysql` to start the dependencies.  Count to 10 to give them a chance to fire up!
+3. Run `docker-compose run --rm app bin/rake db:setup` to setup an empty database with the schema.
+3. Run `docker-compose up -d app` to start Quepid app.
+3. Browse to your server, i.e http://yourserver/ and after around 30 seconds on the first request you will be taken to the login screen.
 
 ## Managing Quepid Lifecycle
 
@@ -63,38 +58,38 @@ You can use `docker-compose` to manage the lifecycle of Quepid. Some useful comm
 ### Stop Quepid:
 
 ``` sh
-$ docker-compose -f docker-compose.prod.yml stop
-Stopping nginx              ... done
-Stopping harbor-portal      ... done
-Stopping harbor-jobservice  ... done
+$ docker-compose stop
+Stopping quepid_prod_app   ... done
+Stopping quepid_prod_db    ... done
+Stopping quepid_prod_redis ... done
 ```
 
 ### Restart Quepid after Stopping:
 
 ``` sh
-$ docker-compose -f docker-compose.prod.yml start
-Starting log         ... done
-Starting registry    ... done
-Starting registryctl ... done
+$ docker-compose start
+Starting mysql ... done
+Starting redis ... done
+Starting app   ... done
 ```
 
 ### Updating Quepid
 
-To update Quepid, stop the existing Quepid instance and update `docker-compose.prod.yml`. Then run some database migration tasks:
+To update Quepid, stop the existing Quepid instance and review the current `docker-compose.prod.yml` file in Github compared to your local `docker-compose.yml`. Then run some database migration tasks:
 
 ``` sh
-$ sudo docker-compose -f docker-compose.prod.yml down
-$ vim docker-compose.prod.yml.yml
-$ sudo docker-compose -f docker-compose.prod.yml run --rm app bin/rake db:migrate
-$ sudo docker-compose up -d
+$ docker-compose down
+$ vim docker-compose.yml
+$ docker-compose run --rm app bin/rake db:migrate
+$ docker-compose up -d
 ```
 
 ### Other Commands
 
-Stop Quepid's AND remove Quepid's database files on the file system:
+Stop Quepid AND remove Quepid's database files on the file system:
 
 ``` sh
-$ sudo docker-compose -f docker-compose.prod.yml down -v
+$ docker-compose down -v
 ```
 ** Warning you will lose your data!!! **
 
@@ -105,5 +100,6 @@ $ rm -r /data/database
 $ rm -r /data/registry
 ```
 _todo: if the above matters_
+_todo: need to map the volumes.._
 
 
