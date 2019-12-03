@@ -8,7 +8,7 @@ So deploying Quepid requires a number of steps, some that can only be done (toda
 
 3. In the Heroku Console, go ahead and promote the most recent Staging Quepid setup to Production.
 
-4. Tag and deploy production optimized Quepid Docker image to Docker Hub (https://hub.docker.com/repository/docker/o19s/quepid):
+4. Tag and deploy production optimized Quepid Docker image using `Dockerfile.prod` to Docker Hub (https://hub.docker.com/repository/docker/o19s/quepid):
 ```
 export QUEPID_VERSION=6.0.1
 docker build -t o19s/quepid -f Dockerfile.prod .
