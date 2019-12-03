@@ -89,17 +89,10 @@ $ docker-compose up -d
 Stop Quepid AND remove Quepid's database files on the file system:
 
 ``` sh
-$ docker-compose down -v
+$ docker-compose down
+$ rm -r ./volumes/mysql_data
 ```
 ** Warning you will lose your data!!! **
 
-Remove Quepid's database and image data for a clean re-installation:
-
-``` sh
-$ rm -r /data/database
-$ rm -r /data/registry
-```
-_todo: if the above matters_
-_todo: need to map the volumes.._
 
 
