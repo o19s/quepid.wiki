@@ -1,0 +1,1 @@
+1. Did you know you can add multiple queries at once by separating them with a `;`.  Go ahead and try out `star wars;star trek` in the Add Query field.
