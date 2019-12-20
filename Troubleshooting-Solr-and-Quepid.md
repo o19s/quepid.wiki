@@ -1,5 +1,7 @@
 ## Connecting Solr to Quepid
 
+Here's a blog written for Quepid beginners, explaining how to set up a connection to a Solr index (ignore the bits about the free trial and single Case, this was written before Quepid was free to use): https://www.flax.co.uk/index.html@p=3316.html
+
 Quepid talks to Solr using the JSONP method, which basically means sending a big JSON request wrapped in some Ajax.  It's not as reliable as using CORS, but avoids having to enable CORS in Solr.  Your Solr should be ready out of the box!
 
 ### Solr w/ Basic auth
