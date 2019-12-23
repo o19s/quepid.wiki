@@ -1,6 +1,6 @@
-Quepid is a bit of an odd duck, since it's a hosted application at http://app.quepid.com, and a Docker image available at https://hub.docker.com/repository/docker/o19s/quepid for Dockerized deploys and of course a straight up Rails app you can install.   
+Quepid is a bit of an odd duck, since it's a hosted application at http://app.quepid.com, and a Docker image available at https://hub.docker.com/repository/docker/o19s/quepid for Dockerized deploys, and of course a straight up Rails app you can install.   
 
-So deploying Quepid requires a number of steps, some that can only be done (today!) by OSC folks.
+So releasing a new version of Quepid requires a number of steps, some that can only be done (today!) by OSC folks.
 
 1. Make sure the [CHANGELOG.md](https://github.com/o19s/quepid/blob/master/CHANGELOG.md) is up to date.  We like to give credit where possible to contributors, so please list their Github name if possible.  Since we are cutting a release, set today's date in the Changelog.
 
