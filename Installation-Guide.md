@@ -1,22 +1,11 @@
 This page is for folks who don't want to use the hosted Quepid at http://www.quepid.com/.   
 
-_This page is a work in progress, so please provide your details on how you run Quepid locally!_
+_This page is a work in progress, so please provide your details on how you run Quepid locally!  This is prelease until Quepid 6.0.3 is released_
 
 **Tech stack:**
 
 - **Ruby on Rails** powers the REST API and other web pages
 - **Angular 1** is for the dynamic parts of the interface
-
-**Requirements:**
-
-- **MySQL** 5.6+
-- **Redis**
-- **Ruby** 2.5+
-- **Node.js** 8+
-
-# Manual Install
-
-_ Need contributions _
 
 # Docker Compose based Install
 
