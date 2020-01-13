@@ -1,3 +1,4 @@
 1. Did you know you can add multiple queries at once by separating them with a `;` character? Go ahead and try out `star wars;star trek` in the Add Query field.
 1. You can add a thumbnail image to each document result via `thumb:poster_path`, this assumes you have the full url in the field `poster_path` in your document.
+1. If you have an audio/image/video URL, you can embed in in the result listing via `media:field_name`
 1. Sometimes you need to look at the original document.  If your field value starts with the string `http` then it will be turned into a link.
