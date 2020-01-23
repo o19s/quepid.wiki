@@ -72,6 +72,19 @@ $ vim docker-compose.yml
 $ docker-compose run --rm app bin/rake db:migrate
 $ docker-compose up -d
 ```
+### Quepid using WSL and Docker on Windows 10
+
+It is possible to run this setup, but it is important to shutdown docker properly before exiting WSl shell using:
+
+``` sh
+$ docker-compose down
+```
+In case you forgot to shutdown properly, the Quepid DB has been deleted. To reinstall the DB run:
+
+``` sh
+$ docker-compose run --rm app bin/rake db:setup
+$ docker-compose up -d
+```
 
 ### Other Commands
 
