@@ -21,4 +21,4 @@ docker push o19s/quepid:$QUEPID_VERSION
 docker push o19s/quepid:latest
 ```
 
-5. Make an announcement on the Relevance Slack #quepid channel and on Twitter to @quepid_search.
+5. Make an announcement on the Relevance Slack #quepid channel and on Twitter to [@quepid_search](https://twitter.com/quepid_search).
