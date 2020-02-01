@@ -8,8 +8,8 @@ So releasing a new version of Quepid requires a number of steps, some that can o
 
 3. In the Heroku Console, go ahead and promote the most recent Staging Quepid setup to Production.  You will need to run any migrations via:
 ```
-./heroku run bin/rake db:migrate -a quepid
-./heroku restart -a quepid
+heroku run bin/rake db:migrate -a quepid
+heroku restart -a quepid
 ```
 
 4. Tag and deploy production optimized Quepid Docker image using `Dockerfile.prod` to Docker Hub (https://hub.docker.com/repository/docker/o19s/quepid):
