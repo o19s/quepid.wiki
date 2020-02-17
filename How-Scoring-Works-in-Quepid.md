@@ -4,7 +4,7 @@ To measure how good your search quality is, we need a _Evaluation Measure_, whic
 
 The default scorer is a NDCG@10 with a rating scale of 1 to 4.   The way to think about these ratings when you are using them is:
 1. A One is Poor, and it's a document that makes you actively upset with your search engine!  It's a BAD result.
-1. A Two is Fair, and it represents a irrelevant document.  You understand why it matched, but it's not relevant.
+1. A Two is Fair, and it represents an irrelevant document.  You understand why it matched, but it's not relevant.
 1. A Three is Good, and it is a relevant document.  The search engine made sense on why it returned the document.
 1. A Four is Perfect, and this is a perfect match.  There isn't any ambiguity about why that document matched.  
 
