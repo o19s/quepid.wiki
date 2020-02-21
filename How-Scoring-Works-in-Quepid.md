@@ -15,7 +15,7 @@ When scoring your documents, you may see that it's possible to score a perfect 1
 
 ![Score 100 with all 1's](https://user-images.githubusercontent.com/9260413/74480426-e3a04a00-4e7e-11ea-93b7-3d0e82b8a4b2.png)
 
-One weird thing about NDCG is that it works with the ideal ordering of rated documents.  Ie 4,3,2,1 and 3,3,1 and 1,1,1 all score the same.  This means that no matter the rating, if the final results meet the ideal ordering, the score will be 100.  So, if you score ten documents as 1,4,1,1,1,1,1,1,1,1, you get a 72.  Tweak your algorithm to move that 4 in position 2 to position 1 so its sorted as 4,1,1,1,1,1,1,1,1,1 and boom, you are back to 100 (even though 90% of the documents were rated as irrelevant)!
+One weird thing about NDCG is that it works with the ideal ordering of rated documents.  Ie 4,3,2,1 and 3,3,1 and 1,1,1 all score the same.  This means that no matter the rating, if the final results meet the ideal ordering, the score will be 100.  So, if you score ten documents as 1,4,1,1,1,1,1,1,1,1, you get a 72.  Tweak your algorithm to move that 4 to be first so that it's sorted as 4,1,1,1,1,1,1,1,1,1 and boom, you are back to 100 (even though 90% of the documents were rated as irrelevant)!
 
 ### Local vs Global Scoring
 Another issue is that the default NDCG@10 scorer only looks at the documents that are returned by the search engine.   This is sometimes called the "NDCG Local" variant.  If you know that there are other highly relevant documents that you've scored, using the Explain Other feature to find and score them, then you would think they would contribute to the score?   Imagine if your search engine returns a single document rated a 1, then you currently get 100 as the score.  
