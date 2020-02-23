@@ -6,7 +6,7 @@ As of July 2019, Quepid is an open source project.   We're going to start consol
 
 ## Where to learn more about Quepid
 * [Quepid Marketing Site](https://quepid.com/), especially the [Support page](https://quepid.com/support/) which has some tutorial videos.
-* [How to Use Quepid](https://quepid.com/docs/)
+* [How to Use Quepid](https://quepid.com/docs/) and the [tips and blogs][https://github.com/o19s/quepid/wiki/Tips-for-working-with-Quepid]
 * [Project README](https://github.com/o19s/quepid/blob/master/README.md)
 * [Deployment Documentation](https://github.com/o19s/quepid/blob/master/DEPLOY.md), still fairly bare bones
 * [Changelog](https://github.com/o19s/quepid/blob/master/CHANGELOG.md)
