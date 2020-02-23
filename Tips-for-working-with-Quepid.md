@@ -2,3 +2,10 @@
 1. You can add a thumbnail image to each document result via `thumb:poster_path`, this assumes you have the full url in the field `poster_path` in your document.
 1. If you have an audio/image/video URL, you can embed in in the result listing via `media:field_name`
 1. Sometimes you need to look at the original document.  If your field value starts with the string `http` then it will be turned into a link.
+
+
+There are some blog posts that you may find valuable as well:
+
+* [Custom Scorers Howto](https://opensourceconnections.com/blog/2015/09/01/quepid-scores-with-custom-scorers/)
+* [How to write a Unit Tests against Search Results](https://opensourceconnections.com/blog/2014/12/09/quepid-write-tests-against-your-search-results/)
+* [How to write your own NDCG scorer](https://opensourceconnections.com/blog/2018/02/26/ndcg-scorer-in-quepid/) - Great for learning how to write scorers!  NDCG@10 now ships as default with Quepid.
