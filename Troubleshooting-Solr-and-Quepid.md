@@ -25,10 +25,7 @@ We now have a number of different versions of Solr deployed with the same TMDB d
 Quepid by default tries to be smart with how it handles the fields returned.  If you are searching on a field, then it automatically creates a snippet of the field using highlighting.   If you aren't searching on the field, then it returns the entire field.  You can pass in `hl` parameters as part of your query to tweak the behaviors.
 
 # Connectivity
-As of Solr 8.4.1, Solr ships with a restrictive CSP by default.  This prevents any other
-websites from running inline Javascript unless they are in the list of permitted hosts.
-The default configuration that ships with 8.4.1 now only allows such requests to originate
-from the Solr host itself.
+As of Solr 8.4.1, Solr ships with more restrictive security options by default.  This interferes with outside websites accessing a Solr instance directly.  The default configuration that ships with 8.4.1 now only allows such requests to originate from the Solr host itself.
 
 ## Overview
 The latest configuration in Solr as of 8.4.1 has the following settings that will likely
@@ -77,24 +74,17 @@ affect compatibility with Quepid as users upgrade their instances.
 ```
 
 Previous versions of Quepid and Splainer relied on using JSONP requests to communicate
-with Solr.   The new Content-Security-Policy settings forbid such requests because the
-`script-src` is set to `self`.
+with Solr.   The new default of `nosniff` for `X-Content-Type-Options` appears to be breaking this functionality.
 
 ## Workarounds
 The following workarounds are recommended to establish connectivity between Quepid and
 your Solr instances.
 
-
-### Specify trusted hosts in the CSP config
-By adding `app.quepid.com` and `splainer.io` to the script-src trusted hosts, JSONP connectivity can be reestablished.
-Such a configuration would look like:
-
-```
-<Set name="value">default-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval' https://app.quepid.com https://splainer.io; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self';</Set>
-```
+### Remove the nosniff block
+Removing the `nosniff` block restores functionality to Splainer/Quepid.  We are currently investigating if this is an issue internal to Solr.
 
 ### Run a private proxy that sets custom CORS/CSP headers
-There are numerous proxy solutions that can customize the CSP/CORS headers to be compatible
+There are numerous proxy solutions that can customize the headers to be compatible
 with Quepid.  We are working to supply such an option with Quepid itself.
 
 ### Allow CORS requests
@@ -103,12 +93,6 @@ a wildcard or only allowing a specific host.  Specifying multiple hosts is not s
 
 It is generally not recommended to permit a wildcard as that will enable any website with malicious Javascript to
 access your Solr instances.  If you only need to allow one host this can be a great option without much headache.  Check out this [article](https://opensourceconnections.com/blog/2015/03/26/going-cross-origin-with-solr/) for information on how to configure CORS inside of Solr.
-
-### Remove the CSP setting from Solr
-This circumvents the intended additional security that CSP provides.  However
-removing the "Content-Security-Policy" section of the `/etc/jetty.xml` config will restore
-JSONP connectivity.  This is generally not recommended even if may be the most convenient
-option.
 
 ## Other Notes
 Web browsers and best security practices are always evolving.  With Quepid, we strive to
