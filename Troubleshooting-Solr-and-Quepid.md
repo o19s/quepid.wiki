@@ -4,7 +4,7 @@ Here's a blog written for Quepid beginners, explaining how to set up a connectio
 
 Quepid talks to Solr using the JSONP method, which basically means sending a big JSON request wrapped in some Ajax.  It's not as reliable as using CORS, but avoids having to enable CORS in Solr.  Your Solr should be ready out of the box!
 
-__Note:__ As of Solr 8.4.1, JSONP will also require additional configuration.  Please review the [Connectivity](#connectivity) section below for the available options.
+__Note:__ As of Solr 8.4.1, JSONP may also require additional configuration.  Please review the [Connectivity](#connectivity) section for more information.
 
 ### Solr w/ Basic auth
 If you are using Basic Authentication, ie a URL in the format of `[http|https]://[username:password@][host][:port]/solr/[collectionName]/select` then you will be prompted by your browser to authenticate.  Otherwise there isn't anything in Quepid to be done to support this.
