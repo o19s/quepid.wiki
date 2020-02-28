@@ -28,7 +28,7 @@ Quepid by default tries to be smart with how it handles the fields returned.  If
 As of Solr 8.4.1, Solr ships with more restrictive security options by default.  This interferes with outside websites accessing a Solr instance directly.  The default configuration that ships with 8.4.1 now only allows such requests to originate from the Solr host itself.
 
 ## Overview
-The latest configuration in Solr as of 8.4.1 has the following settings that will likely
+The latest configuration in Solr as of 8.4.1 has the following settings that may
 affect compatibility with Quepid as users upgrade their instances.
 
 ```
@@ -80,8 +80,16 @@ with Solr.   The new default of `nosniff` for `X-Content-Type-Options` appears t
 The following workarounds are recommended to establish connectivity between Quepid and
 your Solr instances.
 
-### Remove the nosniff block
-Removing the `nosniff` block restores functionality to Splainer/Quepid.  We are currently investigating if this is an issue internal to Solr.
+### Compatibility with nosniff
+Configure the `json` response writer to use a `Content-Type` of `text/javascript`:
+
+```
+  <queryResponseWriter name="json" class="solr.JSONResponseWriter">
+    <str name="content-type">text/javascript; charset=UTF-8</str>
+  </queryResponseWriter>
+```
+
+This will satisfy the `nosniff` header as the Content-Type will match the expected content for the request.
 
 ### Run a private proxy that sets custom CORS/CSP headers
 There are numerous proxy solutions that can customize the headers to be compatible
@@ -92,7 +100,7 @@ This is a tricky option because the CORS specification provides for allowing all
 a wildcard or only allowing a specific host.  Specifying multiple hosts is not supported within the header itself, however it can be supported by custom code that generates the header on the fly by checking a whitelist of domains.
 
 It is generally not recommended to permit a wildcard as that will enable any website with malicious Javascript to
-access your Solr instances.  If you only need to allow one host this can be a great option without much headache.  Check out this [article](https://opensourceconnections.com/blog/2015/03/26/going-cross-origin-with-solr/) for information on how to configure CORS inside of Solr.
+access your Solr instances.  If you're able to whitelist a domain via configuration, try adding the `app.quepid.com` domain.
 
 ## Other Notes
 Web browsers and best security practices are always evolving.  With Quepid, we strive to
