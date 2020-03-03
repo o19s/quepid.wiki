@@ -9,5 +9,5 @@ There are some blog posts that you may find valuable as well:
 * [Custom Scorers Howto](https://opensourceconnections.com/blog/2015/09/01/quepid-scores-with-custom-scorers/)
 * [How to write a Unit Tests against Search Results](https://opensourceconnections.com/blog/2014/12/09/quepid-write-tests-against-your-search-results/)
 * [How to write your own NDCG scorer](https://opensourceconnections.com/blog/2018/02/26/ndcg-scorer-in-quepid/) - Great for learning how to write scorers!  NDCG@10 now ships as default with Quepid.
-* [Quepid Carries Your Caseload](https://opensourceconnections.com/blog/2020/02/24/multicase-quepid-dashboard/)
+* [Quepid Carries Your Caseload](https://opensourceconnections.com/blog/2020/03/02/multicase-quepid-dashboard/)
 * [How to compare Legacy Search Results to Current Search in Quepid](https://opensourceconnections.com/blog/2020/02/24/importing-legacy-search-results-into-quepid/)
