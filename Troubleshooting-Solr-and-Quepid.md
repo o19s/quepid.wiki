@@ -89,6 +89,8 @@ Configure the `json` response writer to use a `Content-Type` of `text/javascript
   </queryResponseWriter>
 ```
 
+Confirm the change by issuing a curl command similar to `curl  "http://localhost:8983/solr/gettingstarted/select?q=*:*" -v -i` and looking at the `Content-Type` value.
+
 This will satisfy the `nosniff` header as the Content-Type will match the expected content for the request.
 
 ### Run a private proxy that sets custom CORS/CSP headers
