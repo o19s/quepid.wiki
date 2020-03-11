@@ -88,8 +88,19 @@ Configure the `json` response writer to use a `Content-Type` of `text/javascript
     <str name="content-type">text/javascript; charset=UTF-8</str>
   </queryResponseWriter>
 ```
+Assuming you are using SolrCloud, you can actually make this change via the Config API:
 
-Confirm the change by issuing a curl command similar to `curl  "http://localhost:8983/solr/gettingstarted/select?q=*:*&wt=json" -v -i` and looking at the `Content-Type` to confirm you are getting `text-javascript` back.
+```
+curl -X POST -H 'Content-type:application/json' -d '{
+  "update-queryresponsewriter": {
+    "name": "json",
+    "class": "solr.JSONResponseWriter",
+    "content-type": "text/javascript;charset=UTF-8"
+  }
+}' http://localhost:8983/solr/gettingstarted/config
+```
+
+Confirm the change by issuing a curl command similar to `curl  "http://localhost:8983/solr/gettingstarted/select?q=*:*&wt=json" -v -i` to confirm you are getting `text-javascript` Content-Type back.
 
 This will satisfy the `nosniff` header as the Content-Type will match the expected content for the request.
 
