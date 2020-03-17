@@ -65,6 +65,7 @@ To update Quepid, stop the existing Quepid instance and review the current `dock
 $ docker-compose down
 $ vim docker-compose.yml
 $ docker-compose run --rm app bin/rake db:migrate
+$ docker-compose run --rm app bin/rake db:seed
 $ docker-compose up -d
 ```
 ### Quepid using WSL and Docker on Windows 10
