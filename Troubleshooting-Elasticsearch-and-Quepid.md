@@ -24,7 +24,6 @@ The last two lines allow for the authentication to happen via headers, which is 
 ### Demo Elasticsearch Indexes with the TMDB dataset
 We now have three different versions of Elasticsearch deployed with the same TMDB dataset, which is useful if you have a new feature that you want to make sure is backwards compatible.
 
-* http://quepid-elasticsearch.dev.o19s.com:9200/tmdb/_search is ES6
 * http://quepid-elasticsearch.dev.o19s.com:9205/tmdb/_search is ES5
 * http://quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search is ES6
 * http://quepid-elasticsearch.dev.o19s.com:9207/tmdb/_search is ES7
