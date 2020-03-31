@@ -25,56 +25,11 @@ We now have a number of different versions of Solr deployed with the same TMDB d
 Quepid by default tries to be smart with how it handles the fields returned.  If you are searching on a field, then it automatically creates a snippet of the field using highlighting.   If you aren't searching on the field, then it returns the entire field.  You can pass in `hl` parameters as part of your query to tweak the behaviors.
 
 # Connectivity
-As of Solr 8.4.1, Solr ships with more restrictive security options by default.  This interferes with outside websites accessing a Solr instance directly.  The default configuration that ships with 8.4.1 now only allows such requests to originate from the Solr host itself.
+As of Solr 8.4.1, Solr ships with more restrictive security options by default.  This, along with a early 2020 change by all the browser vendors has tightened up the rules for browser CORS interaction.  The new default of `nosniff` for `X-Content-Type-Options` appears to be breaking this functionality, which interferes with outside websites accessing a Solr instance directly.  The default configuration that ships with 8.4.1 now only allows such requests to originate from the Solr host itself.
 
 ## Overview
-The latest configuration in Solr as of 8.4.1 has the following settings that may
-affect compatibility with Quepid as users upgrade their instances.
+Below are a couple of options for getting Quepid and Solr to talk to each other.
 
-```
-       etc/jetty.xml
-
-       <!-- security-related headers -->
-       <Call name="addRule">
-         <Arg>
-           <New class="org.eclipse.jetty.rewrite.handler.HeaderPatternRule">
-             <Set name="pattern">*</Set>
-             <Set name="name">Content-Security-Policy</Set>
-             <Set name="value">default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; font-src 'self'; frame-ancestors 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-    inline'; script-src 'self'; worker-src 'self';</Set>
-           </New>
-         </Arg>
-       </Call>
-       <Call name="addRule">
-         <Arg>
-           <New class="org.eclipse.jetty.rewrite.handler.HeaderPatternRule">
-             <Set name="pattern">*</Set>
-             <Set name="name">X-Content-Type-Options</Set>
-             <Set name="value">nosniff</Set>
-           </New>
-         </Arg>
-       </Call>
-       <Call name="addRule">
-         <Arg>
-           <New class="org.eclipse.jetty.rewrite.handler.HeaderPatternRule">
-             <Set name="pattern">*</Set>
-             <Set name="name">X-Frame-Options</Set>
-             <Set name="value">SAMEORIGIN</Set>
-           </New>
-         </Arg>
-       </Call>
-       <Call name="addRule">
-         <Arg>
-           <New class="org.eclipse.jetty.rewrite.handler.HeaderPatternRule">
-             <Set name="pattern">*</Set>
-             <Set name="name">X-XSS-Protection</Set>
-             <Set name="value">1; mode=block</Set>
-           </New>
-         </Arg>
-       </Call>
-```
-
-Previous versions of Quepid and Splainer relied on using JSONP requests to communicate
-with Solr.   The new default of `nosniff` for `X-Content-Type-Options` appears to be breaking this functionality.
 
 ## Workarounds
 The following workarounds are recommended to establish connectivity between Quepid and
@@ -114,6 +69,49 @@ a wildcard or only allowing a specific host.  Specifying multiple hosts is not s
 
 It is generally not recommended to permit a wildcard as that will enable any website with malicious Javascript to
 access your Solr instances.  If you're able to whitelist a domain via configuration, try adding the `app.quepid.com` domain.  If you need to use the wildcard you can follow the process documented [here](https://opensourceconnections.com/blog/2015/03/26/going-cross-origin-with-solr/).
+
+
+```
+etc/jetty.xml
+
+<!-- security-related headers -->
+<Call name="addRule">
+ <Arg>
+   <New class="org.eclipse.jetty.rewrite.handler.HeaderPatternRule">
+     <Set name="pattern">*</Set>
+     <Set name="name">Content-Security-Policy</Set>
+     <Set name="value">default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; font-src 'self'; frame-ancestors 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-    inline'; script-src 'self'; worker-src 'self';</Set>
+   </New>
+ </Arg>
+</Call>
+<Call name="addRule">
+ <Arg>
+   <New class="org.eclipse.jetty.rewrite.handler.HeaderPatternRule">
+     <Set name="pattern">*</Set>
+     <Set name="name">X-Content-Type-Options</Set>
+     <Set name="value">nosniff</Set>
+   </New>
+ </Arg>
+</Call>
+<Call name="addRule">
+ <Arg>
+   <New class="org.eclipse.jetty.rewrite.handler.HeaderPatternRule">
+     <Set name="pattern">*</Set>
+     <Set name="name">X-Frame-Options</Set>
+     <Set name="value">SAMEORIGIN</Set>
+   </New>
+ </Arg>
+</Call>
+<Call name="addRule">
+ <Arg>
+   <New class="org.eclipse.jetty.rewrite.handler.HeaderPatternRule">
+     <Set name="pattern">*</Set>
+     <Set name="name">X-XSS-Protection</Set>
+     <Set name="value">1; mode=block</Set>
+   </New>
+ </Arg>
+</Call>
+```
 
 ## Other Notes
 Web browsers and best security practices are always evolving.  With Quepid, we strive to
