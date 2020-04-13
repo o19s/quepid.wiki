@@ -40,13 +40,13 @@ The installation procedure involves the following steps:
 Various functions of Quepid, such as setting default scorers, or looking at user data are only available to users who are marked as *Administrator*.  When you first set up Quepid you don't have a Administrator.  To create a new administrator from scratch run:
 
 ```
-docker-compose run -rm app thor -a user:create admin@example.com Administrator mysuperstrongpassword 
+docker-compose exec app thor user:create -a admin@example.com Administrator mysuperstrongpassword
 ```
 This user then can grant administrator privileges through the Quepid app.
 
 If you have an existing account that you want to make administrator, run:
 ```
-docker-compose run -rm app thor user:grant_administrator admin@example.com 
+docker-compose exec app thor user:grant_administrator admin@example.com 
 ```
 
 
