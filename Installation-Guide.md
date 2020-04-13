@@ -46,7 +46,7 @@ This user then can grant administrator privileges through the Quepid app.
 
 If you have an existing account that you want to make administrator, run:
 ```
-docker-compose run -rm app thor user:make_adminstrator admin@example.com 
+docker-compose run -rm app thor user:grant_administrator admin@example.com 
 ```
 
 
