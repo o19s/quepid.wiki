@@ -35,6 +35,21 @@ The installation procedure involves the following steps:
 3. Run `docker-compose up -d` to start Quepid app.
 3. Browse to your server, i.e http://yourserver/ and after around 30 seconds on the first request you will be taken to the login screen.
 
+### Create your Administrator user
+
+Various functions of Quepid, such as setting default scorers, or looking at user data are only available to users who are marked as *Administrator*.  When you first set up Quepid you don't have a Administrator.  To create a new administrator from scratch run:
+
+```
+docker-compose run -rm app thor -a user:create admin@example.com Administrator mysuperstrongpassword 
+```
+This user then can grant administrator privileges through the Quepid app.
+
+If you have an existing account that you want to make administrator, run:
+```
+docker-compose run -rm app thor user:make_adminstrator admin@example.com 
+```
+
+
 ## Managing Quepid Lifecycle
 
 You can use `docker-compose` to manage the lifecycle of Quepid. Some useful commands are listed below. You must run the commands in the same directory as `docker-compose.prod.yml`.
