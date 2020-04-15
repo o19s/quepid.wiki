@@ -16,14 +16,15 @@ http.cors:
   enabled: true
   allow-origin: /https?:\/\/localhost(:3000)?/
   allow-credentials: true
-  allow-headers: "X-Requested-With, Content-Type, Content-Length, Authorization"
+  allow-headers: "X-Requested-With, Content-Type, Content-Length, if-modified-since, Authorization"
 ```
 
-The last two lines allow for the authentication to happen via headers, which is the way Elasticsearch likes it.   Notice the `allow-origin` is set up to only allow access from port 3000.
+The last two lines allow for the authentication to happen via headers, which is the way Elasticsearch likes it.   Notice the `allow-origin` is set up to only allow access from localhost port 3000. If you don't care, just use "*".
 
 ### Demo Elasticsearch Indexes with the TMDB dataset
 We now have three different versions of Elasticsearch deployed with the same TMDB dataset, which is useful if you have a new feature that you want to make sure is backwards compatible.
 
 * http://quepid-elasticsearch.dev.o19s.com:9205/tmdb/_search is ES5
 * http://quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search is ES6
-* http://quepid-elasticsearch.dev.o19s.com:9207/tmdb/_search is ES7
+* http://elastic:password@quepid-elasticsearch.dev.o19s.com:9207/tmdb/_search is ES7 (WITH BASIC SECURITY ENABLED!)
+
