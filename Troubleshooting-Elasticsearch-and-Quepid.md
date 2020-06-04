@@ -21,6 +21,14 @@ http.cors:
 
 The last two lines allow for the authentication to happen via headers, which is the way Elasticsearch likes it.   Notice the `allow-origin` is set up to only allow access from localhost port 3000. If you don't care, just use "*".
 
+### Setup SSH Port Forwarding to a Locked Down Cluster
+Faced with a locked down Elasticsearch cluster?  For example, using AWS Elasticsearch that has a private subnet?   One option is to use a local ssh port forward into the cluster that forwards requests to your local `http://localhost:9200/<index>/_search`, and use that URL in Quepid.
+
+```
+ssh -i ~/.ssh/<gateway-machine-security-file>.pem -L9200:<es-cluster-ip>:443 ec2-user@<gateway-machine>
+```
+The `-L` parameter is critical, the `-i` is machine dependent.
+
 ### Demo Elasticsearch Indexes with the TMDB dataset
 We now have three different versions of Elasticsearch deployed with the same TMDB dataset, which is useful if you have a new feature that you want to make sure is backwards compatible.
 
