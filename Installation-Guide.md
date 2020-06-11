@@ -1,6 +1,6 @@
 This page is for folks who don't want to use the hosted Quepid at http://www.quepid.com/.   
 
-_This page is a work in progress, and is meant for use with Quepid 6.1.0 release and newer.   Feedback appreciated!_
+_This page is a work in progress, and is meant for use with Quepid 6.2.0 release and newer.   Feedback appreciated!_
 
 # Docker Compose based Install
 
