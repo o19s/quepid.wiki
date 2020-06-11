@@ -15,6 +15,8 @@ The following table lists the software versions that must be installed on the ta
 |Docker engine|version 17.06.0-ce+ or higher|For installation instructions, see [docker engine doc](https://docs.docker.com/engine/installation/)|
 |Docker Compose|version 1.18.0 or higher|For installation instructions, see [docker compose doc](https://docs.docker.com/compose/install/)|
 
+Quepid is only tested with MySQL, and specifically, with the version in the `docker-compose.yml` file.  People have used AWS RDS as the database backend successfully with Quepid instead of the local MySQL.
+
 ### Network ports
 
 Quepid requires that the following ports be open on the target host.
