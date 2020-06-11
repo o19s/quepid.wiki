@@ -76,10 +76,11 @@ Starting app   ... done
 
 ### Updating Quepid
 
-To update Quepid, stop the existing Quepid instance and review the current `docker-compose.prod.yml` file in Github compared to your local `docker-compose.yml`. Then run some database migration tasks:
+To update Quepid, stop the existing Quepid instance, pull the latest image, and review the current `docker-compose.prod.yml` file in Github compared to your local `docker-compose.yml`. Then run some database migration tasks:
 
 ``` sh
 $ docker-compose down
+$ docker-compose pull
 $ vim docker-compose.yml
 $ docker-compose run --rm app bin/rake db:migrate
 $ docker-compose run --rm app bin/rake db:seed
