@@ -13,7 +13,7 @@ If you are using Basic Authentication, ie a URL in the format of `[http|https]:/
 We now have a number of different versions of Solr deployed with the same TMDB dataset, as well as some others, which is useful if you have a new feature that you want to make sure is backwards compatible.
 solr:SolrRocks
  * http://quepid-solr.dev.o19s.com:8985/solr/tmdb/select?q=goonies is Solr 8.5
- * http://squepid-solr.dev.o19s.com:8985/solr/statedecoded/select?q=legal is Solr 8.5
+ * http://quepid-solr.dev.o19s.com:8985/solr/statedecoded/select?q=legal is Solr 8.5
  * http://quepid-solr.dev.o19s.com:8985/solr/icecat/select?q=samsung is Solr 8.5 + Querqy
  * http://solr:SolrRocks@quepid-solr.dev.o19s.com:8985/solr/media/select?q=Example is Solr 8.5 w/ images and Basic Auth
  * http://quepid-solr.dev.o19s.com:8982/solr/tmdb/select?q=goonies is Solr 7.2
