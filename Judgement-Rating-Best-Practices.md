@@ -15,7 +15,7 @@ It is critical to behave as a customer, by thinking of a customer’s feelings w
 
 ________________
 
-##What’s a 3 (perfect)?
+## What’s a 3 (perfect)?
 Customer feeling: _"This is what I am looking for! I’m going to buy one."_
 
 
@@ -48,7 +48,7 @@ A ‘1’ (fair) is used for results that are likely not relevant for the query,
 As an example query gaming mouse, I would score the mouse pads as a ‘1’ in this query, but only because there are gaming mice in the resultset!
 
 ________________
-##What’s a 0 (poor)?
+## What’s a 0 (poor)?
 Customer feeling: _"These results are terrible! Maybe I’ll look somewhere else."_
 
 
