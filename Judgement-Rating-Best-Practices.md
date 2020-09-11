@@ -19,7 +19,7 @@ ________________
 Customer feeling: _"This is what I am looking for! I’m going to buy one."_
 
 
-A ‘3’ (perfect) is usually reserved for exact results in response to a targeted information need query.  These should be one or two products that the customer is specifically looking for.  A good search metric for ‘4’ results is Precision@1 or Precision@4.
+A ‘3’ (perfect) is usually reserved for exact results in response to a targeted information need query.  These should be one or two products that the customer is specifically looking for.  A good search metric for ‘3’ results is Precision@1 or Precision@4.
 
 
 This one result in the first position would be scored a ‘3’ for the query
