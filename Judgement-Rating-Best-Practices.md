@@ -7,10 +7,10 @@ We are rating what the customer would think to be relevant for a query.  More re
 It is critical to behave as a customer, by thinking of a customer’s feelings when rating!   Make sure you don’t fall in the trap of taking into account how the search engine or the currently configured algorithm works, or in thinking about the search results with your own knowledge of the inner workings of the system.
 
 ## Customer feelings per rating
-3. _"This is what I am looking for! I’m going to buy one."_
-2. _"I like these! Now I can look more and decide which one to buy."_
-1. _"These results aren’t what I’m looking for."_
-0. _"These results are terrible! Maybe I’ll look somewhere else."_
+- 3 _"This is what I am looking for! I’m going to buy one."_
+- 2 _"I like these! Now I can look more and decide which one to buy."_
+- 1 _"These results aren’t what I’m looking for."_
+- 0 _"These results are terrible! Maybe I’ll look somewhere else."_
 
 
 ________________
