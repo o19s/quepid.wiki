@@ -1,4 +1,4 @@
-This document outlines how ratings should be used for each document when judging relevance for a query.
+This document outlines how ratings should be used for each document when judging relevance for a query.  This assumes you are using one of the communal graded scorers (_CG@10_, _DCG@10_, or _NDCG@10_).
 
 ## What are we rating?
 We are rating what the customer would think to be relevant for a query.  More relevant results are rated higher, and should be returned in descending order by the search engine.
