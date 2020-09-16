@@ -21,5 +21,9 @@ docker push o19s/quepid:$QUEPID_VERSION
 docker push o19s/quepid:latest
 ```
 
-5. Make an announcement on Relevance Slack #quepid channel and on Twitter to [@quepid_search](https://twitter.com/quepid_search) and on Intercom to Quepid users.
+5. Update the [Chorus](https://github.com/querqy/chorus) Docker Compose script for the new version.   This is a great "last chance" option to test the release version of Quepid.  Recommended if you have migrations or other setup changes in a release.  See the lessons learned from releases 6.3.1.1 and 6.3.1.2 ;-)
+
+6. Make an announcement on Relevance Slack #quepid channel and on Twitter to [@quepid_search](https://twitter.com/quepid_search) and on Intercom to Quepid users.
+
+
 
