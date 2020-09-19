@@ -15,11 +15,11 @@ solr:SolrRocks
  * http://quepid-solr.dev.o19s.com:8985/solr/tmdb/select?q=goonies is Solr 8.5
  * http://quepid-solr.dev.o19s.com:8985/solr/statedecoded/select?q=legal is Solr 8.5
  * http://quepid-solr.dev.o19s.com:8985/solr/icecat/select?q=samsung is Solr 8.5 + Querqy
+ * http://quepid-solr.dev.o19s.com:8985/solr/url_for_primary_key/select?q=*:* is Solr 8.5 w/ URL as the id for a doc.
  * http://solr:SolrRocks@quepid-solr.dev.o19s.com:8985/solr/media/select?q=Example is Solr 8.5 w/ images and Basic Auth and http links
  * http://quepid-solr.dev.o19s.com:8982/solr/tmdb/select?q=goonies is Solr 7.2
  * http://quepid-solr.dev.o19s.com:8982/solr/statedecoded/select?q=legal is Solr 7.2
  * http://quepid-solr.dev.o19s.com:8982/solr/icecat/select?q=samsung is Solr 7.2 + Querqy
- * http://quepid-solr.dev.o19s.com:8984/solr/tmdb/select?q=goonies is Solr 6.6.5
  * http://quepid-solr.dev.o19s.com:8984/solr/statedecoded/select?q=legal is Solr 6.6.5
 
 ### Highlighting of Results in Quepid Results Page
