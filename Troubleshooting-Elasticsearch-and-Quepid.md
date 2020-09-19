@@ -1,4 +1,8 @@
-## Connecting Elasticsearch to Quepid
+# Connecting Elasticsearch to Quepid
+
+The traditional way to connect Quepid to Elasticsearch is to configure Elasticsearch to accept requests from the browser, and is documented below.  However if your Elasticsearch cluster is set up to only accept API requests, then you can deploy the [Quepid ES Proxy](https://github.com/amboss-mededu/quepid-es-proxy) alongside Quepid to tunnel the requests to your Elasticsearch Cluster.
+
+## Elasticsearch Accepting Browser Requests
 
 You will need to configure Elasticsearch to accept requests from the browser using [CORS](http://en.wikipedia.org/wiki/Cross-origin_resource_sharing). To enable CORS, add the following to elasticsearch's config file. Usually, this file is located near the elasticsearch executable at `config/elasticsearch.yml`.
 
@@ -29,7 +33,9 @@ ssh -i ~/.ssh/<gateway-machine-security-file>.pem -L9200:<es-cluster-ip>:443 ec2
 ```
 The `-L` parameter is critical, the `-i` is machine dependent.
 
-### Demo Elasticsearch Indexes with the TMDB dataset
+_This approach is replaced by using the [Quepid ES Proxy](https://github.com/amboss-mededu/quepid-es-proxy)_
+
+## Demo Elasticsearch Indexes with the TMDB dataset
 We now have three different versions of Elasticsearch deployed with the same TMDB dataset, which is useful if you have a new feature that you want to make sure is backwards compatible.
 
 * http://quepid-elasticsearch.dev.o19s.com:9205/tmdb/_search is ES5
