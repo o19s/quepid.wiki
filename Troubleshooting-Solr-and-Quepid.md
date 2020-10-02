@@ -56,7 +56,7 @@ curl -X POST -H 'Content-type:application/json' -d '{
 }' http://localhost:8983/solr/gettingstarted/config
 ```
 
-Confirm the change by issuing a curl command similar to `curl  "http://localhost:8983/solr/gettingstarted/select?q=*:*&wt=json" -v -i` to confirm you are getting `text-javascript` Content-Type back.
+Confirm the change by issuing a curl command similar to `curl  "http://localhost:8983/solr/gettingstarted/select?q=*:*&rows=0&wt=json" -v -i` to confirm you are getting `Content-Type: text/javascript; charset=UTF-8` results.
 
 This will satisfy the `nosniff` header as the Content-Type will match the expected content for the request.
 
