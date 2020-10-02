@@ -37,7 +37,7 @@ The following workarounds are recommended to establish connectivity between Quep
 your Solr instances.
 
 ### Compatibility with nosniff
-Configure the `json` response writer to use a `Content-Type` of `text/javascript`:
+In many `solrconfig.xml` example files we overrode the output format of json to make it easy to read by a human, but this triggers the nosniff issue.  If you delete that override, or explicitly configure the `json` response writer to use a `Content-Type` of `application/javascript` then you avoid this security issue:
 
 ```
   <queryResponseWriter name="json" class="solr.JSONResponseWriter">
