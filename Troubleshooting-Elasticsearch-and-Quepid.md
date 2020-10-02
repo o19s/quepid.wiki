@@ -38,6 +38,6 @@ _This approach is replaced by using the [Quepid ES Proxy](https://github.com/amb
 ## Demo Elasticsearch Indexes with the TMDB dataset
 We now have two different setups of Elasticsearch deployed with the same TMDB dataset.
 
-* http://elastic:password@quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search is ES7
+* http://quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search is ES7
 * http://elastic:password@quepid-elasticsearch.dev.o19s.com:9207/tmdb/_search is ES7 (WITH BASIC SECURITY ENABLED!)
 
