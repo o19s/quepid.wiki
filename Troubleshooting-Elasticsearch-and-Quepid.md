@@ -36,7 +36,7 @@ The `-L` parameter is critical, the `-i` is machine dependent.
 _This approach is replaced by using the [Quepid ES Proxy](https://github.com/amboss-mededu/quepid-es-proxy)_
 
 ## Demo Elasticsearch Indexes with the TMDB dataset
-We now have three different versions of Elasticsearch deployed with the same TMDB dataset, which is useful if you have a new feature that you want to make sure is backwards compatible.
+We now have two different setups of Elasticsearch deployed with the same TMDB dataset.
 
 * http://elastic:password@quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search is ES7
 * http://elastic:password@quepid-elasticsearch.dev.o19s.com:9207/tmdb/_search is ES7 (WITH BASIC SECURITY ENABLED!)
