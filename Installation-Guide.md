@@ -2,6 +2,10 @@ This page is for folks who don't want to use the hosted Quepid at http://www.que
 
 _This page is a work in progress, and is meant for use with Quepid 6.2.0 release and newer.   Feedback appreciated!_
 
+# Heroku Install
+
+The hosted version of Quepid runs on Heroku's infrastructure.  The `app.json` file is provided to for you to deploy your own copy of Quepid on Heroku, and lets you customize your setup.
+
 # Docker Compose based Install
 
 Quepid can be deployed as several Docker containers. You can therefore deploy it on any Linux distribution that supports Docker. The target host requires Docker and Docker Compose to be installed.
