@@ -3,7 +3,17 @@
 1. If you have an audio/image/video URL, you can embed in in the result listing via `media:field_name`
 1. Sometimes you need to look at the original document.  If your field value starts with the string `http` or `https` then it will be turned into a clickable link.
 1. Do you have a nested JSON document in your results like `{ "variants": [ { "name": "red" }, { "name": "blue" } ] }`? Specify your field as `variants.name` and it will pluck out the values _red,blue_ from the array.  If you have `{ "actor": { "name": "bob hope", "id":52 } }` you can do `actor.name` to just get the name.
-1. If you ever run into a situation with Quepid refusing to start / respond due to `Unknown database: 'quepid'`, and you are using docker, it might be that the mysql database is not stored on the volume in the expected location (`volumes/mysql_data/quepid`) on your disk. Instead, it can be inside the docker image that had been running Quepid instance last. So, if you are not an expert in docker (like me), you can try your luck by grep'ing `quepid` in `/var/lib/docker/volumes/`. Something like this should do: `grep -r quepid /var/lib/docker/volumes/`. If grep outputs some files like `quepid/`.
+1. If you ever run into a situation with Quepid refusing to start / respond due to `Unknown database: 'quepid'`, and you are using docker, it might be that the mysql database is not stored on the volume in the expected location (`volumes/mysql_data/quepid`) on your disk. Instead, it can be inside the docker image that had been running Quepid instance last. So, if you are not an expert in docker (like me), you can try your luck by grep'ing `quepid` in `/var/lib/docker/volumes/`. Something like this should do: `grep -r quepid /var/lib/docker/volumes/`. If grep outputs some files like `quepid/`, take a note of the path, cd in there and observe the directory. It should have the files like:
+`
+   ib_logfile1
+   performance_schema/
+   auto.cnf
+   mysql/
+   ib_logfile0
+   ibdata1
+   quepid/
+`
+Copy these files and directories into the expected location like `volumes/mysql_data/quepid` and start your quepid application with mysql and redis.
 
 There are some blog posts that you may find valuable as well:
 
