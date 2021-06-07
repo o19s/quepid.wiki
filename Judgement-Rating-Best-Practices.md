@@ -39,7 +39,7 @@ Only the following documents would each score a ‘2’ for the query gaming key
 
 ________________
 ## What’s a 1 (fair)?
-Customer feeling: _"These results aren’t what I’m looking for"_
+Customer feeling: _"These results aren’t what I’m looking for, I can see why they are returned."_
 
 
 A ‘1’ (fair) is used for results that are likely not relevant for the query, and are usually considered to be noise.  It can be OK when there are 3’s and 2’s at the top of the results, and 1’s are at the bottom.  It’s not OK when 1’s are mixed in with 2’s and 3’s, and they should never be at the top.
