@@ -6,6 +6,10 @@ Quepid talks to Solr using the JSONP method, which basically means sending a big
 
 __Note:__ As of Solr 8.4.1, and the latest browser security enhancements, JSONP may also require additional configuration.  Please review the [Connectivity](#connectivity) section for more information.
 
+### HTTPS Only Mode
+
+If your browser is set up with HTTPS Only mode, and you are connecting to a non HTTPS Solr, then of course it won't work ;-)
+
 ### Solr w/ Basic auth
 If you are using Basic Authentication, ie a URL in the format of `[http|https]://[username:password@][host][:port]/solr/[collectionName]/select` then you will be prompted by your browser to authenticate.  Otherwise there isn't anything in Quepid to be done to support this.
 
