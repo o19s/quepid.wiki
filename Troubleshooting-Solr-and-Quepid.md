@@ -6,13 +6,6 @@ Quepid talks to Solr using the JSONP method, which basically means sending a big
 
 __Note:__ As of Solr 8.4.1, and the latest browser security enhancements, JSONP may also require additional configuration.  Please review the [Connectivity](#connectivity) section for more information.
 
-### HTTPS Only Mode
-
-If your browser is set up with HTTPS Only mode, and you are connecting to a non HTTPS Solr, then of course it won't work ;-)
-
-### Solr w/ Basic auth
-If you are using Basic Authentication, ie a URL in the format of `[http|https]://[username:password@][host][:port]/solr/[collectionName]/select` then you will be prompted by your browser to authenticate.  Otherwise there isn't anything in Quepid to be done to support this.
-
 ### Demo Solr Indexes with the TMDB dataset
 We now have a number of different versions of Solr deployed with the same TMDB dataset, as well as some others, which is useful if you have a new feature that you want to make sure is backwards compatible.
 solr:SolrRocks
@@ -32,8 +25,13 @@ Quepid by default tries to be smart with how it handles the fields returned.  If
 # Connectivity
 As of Solr 8.4.1, Solr ships with more restrictive security options by default.  This, along with a early 2020 change by all the browser vendors has tightened up the rules for browser CORS interaction.  The new default of `nosniff` for `X-Content-Type-Options` appears to be breaking this functionality, which interferes with outside websites accessing a Solr instance directly.  The default configuration that ships with 8.4.1 now only allows such requests to originate from the Solr host itself.
 
-## Overview
-Below are a couple of options for getting Quepid and Solr to talk to each other.
+
+### HTTPS Only Mode
+
+If your browser is set up with HTTPS Only mode, and you are connecting to a non HTTPS Solr, then of course it won't work ;-)
+
+### Solr w/ Basic auth
+If you are using Basic Authentication, ie a URL in the format of `[http|https]://[username:password@][host][:port]/solr/[collectionName]/select` then you will be prompted by your browser to authenticate.  Otherwise there isn't anything in Quepid to be done to support this.
 
 
 ## Workarounds
