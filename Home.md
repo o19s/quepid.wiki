@@ -11,6 +11,7 @@ As of July 2019, Quepid is an open source project.   We're going to start consol
 * [Project README](https://github.com/o19s/quepid/blob/master/README.md)
 * [Changelog](https://github.com/o19s/quepid/blob/master/CHANGELOG.md)
 * [Code of Conduct](https://github.com/o19s/quepid/blob/master/CODE_OF_CONDUCT.md) for the project
+* [Project Docs](https://github.com/o19s/quepid/blob/master/docs)
 * Want to add Quepid to your CI/CD pipeline?  Checkout out [Agent Q](https://github.com/o19s/agent_q/) for one option!
 
 ## Questions or need help?
