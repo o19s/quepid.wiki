@@ -39,4 +39,17 @@ _This approach is replaced by using the [Quepid ES Proxy](https://github.com/amb
 We now have two different setups of Elasticsearch deployed with the same TMDB dataset.
 
 * http://quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search is ES7
+* We have deployed a search template that you can play with:
+```
+curl -X POST "http://quepid-elasticsearch.dev.o19s.com:9206/_render/template?pretty" -H 'Content-Type: application/json' -d'
+{
+  "id": "tmdb-title-search-template",
+  "params": {
+    "search_query": "star",
+    "from": 0,
+    "size": 1
+  }
+}
+'
+```
 
