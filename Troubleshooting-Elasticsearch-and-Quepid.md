@@ -36,10 +36,11 @@ The `-L` parameter is critical, the `-i` is machine dependent.
 _This approach is replaced by using the [Quepid ES Proxy](https://github.com/amboss-mededu/quepid-es-proxy)_
 
 ## Demo Elasticsearch Indexes with the TMDB dataset
-We now have two different setups of Elasticsearch deployed with the same TMDB dataset.
+We now have a setup of Elasticsearch deployed with the TMDB dataset.
 
 * http://quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search is ES7
-* We have deployed a search template that you can play with:
+
+We have deployed a search template that you can play with:
 ```
 curl -X POST "http://quepid-elasticsearch.dev.o19s.com:9206/_render/template?pretty" -H 'Content-Type: application/json' -d'
 {
@@ -51,5 +52,18 @@ curl -X POST "http://quepid-elasticsearch.dev.o19s.com:9206/_render/template?pre
   }
 }
 '
+
+```
+curl -X GET "http://quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search/template?pretty" -H 'Content-Type: application/json' -d'
+{
+  "id": "tmdb-title-search-template",
+  "params": {
+    "search_query": "star",
+    "from": 0,
+    "size": 2
+  }
+}
+'
+```
 ```
 
