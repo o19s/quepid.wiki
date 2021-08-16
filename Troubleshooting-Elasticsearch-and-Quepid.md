@@ -52,6 +52,7 @@ curl -X POST "http://quepid-elasticsearch.dev.o19s.com:9206/_render/template?pre
   }
 }
 '
+```
 
 ```
 curl -X GET "http://quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search/template?pretty" -H 'Content-Type: application/json' -d'
@@ -64,6 +65,5 @@ curl -X GET "http://quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search/template
   }
 }
 '
-```
 ```
 
