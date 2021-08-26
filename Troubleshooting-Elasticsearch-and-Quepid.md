@@ -63,7 +63,6 @@ Using the template via Quepid:
     "size": 2
   }
 }
-'
 ```
 
 Using the template via CURL:
