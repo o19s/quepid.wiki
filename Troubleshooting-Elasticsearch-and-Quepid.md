@@ -53,7 +53,20 @@ curl -X POST "http://quepid-elasticsearch.dev.o19s.com:9206/_render/template?pre
 }
 '
 ```
+Using the template via Quepid:
+```
+{
+  "id": "tmdb-title-search-template",
+  "params": {
+    "search_query": "#$query##",
+    "from": 0,
+    "size": 2
+  }
+}
+'
+```
 
+Using the template via CURL:
 ```
 curl -X GET "http://quepid-elasticsearch.dev.o19s.com:9206/tmdb/_search/template?pretty" -H 'Content-Type: application/json' -d'
 {
