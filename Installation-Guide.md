@@ -21,7 +21,7 @@ The following table lists the software versions that must be installed on the ta
 
 ### Database 
 
-Quepid is only tested with MySQL, and specifically, with the version of MySQL in the `docker-compose.yml` file.  People have used AWS RDS as the database backend successfully with Quepid instead of the local MySQL.  It would be a significant effort to having the CI/CD processes to support Postgres and other databases.
+Quepid is only tested with MySQL, and specifically, with the version of MySQL in the `docker-compose.yml` file.  People have used AWS RDS as the database backend successfully with Quepid instead of the local MySQL.  It would be a significant effort to having the CI/CD processes to support Postgres and other databases, however the community would welcome that!
 
 ### Network ports
 
@@ -36,7 +36,7 @@ Quepid requires that the following ports be open on the target host.
 The installation procedure involves the following steps:
 
 1. Download the production `docker-compose.prod.yml` template file via `wget https://raw.githubusercontent.com/o19s/quepid/master/docker-compose.prod.yml -O docker-compose.yml`
-2. Configure the **docker-compose.yml** file to customize the settings for your production environment.
+2. Configure the **docker-compose.yml** file to customize the settings for your production environment.   Learn more by reading [Operating Documentation](https://github.com/o19s/quepid/blob/master/docs/operating_documentation.md).
 3. Run `docker-compose pull` to download all images required.
 3. Run `docker-compose up -d redis mysql` to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.
 3. Run `docker-compose run --rm app bin/rake db:setup` to setup an empty database with the schema.  If you get a connection error, wait a few more seconds to make sure MySql has started and try again.
