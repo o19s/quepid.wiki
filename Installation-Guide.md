@@ -105,7 +105,36 @@ In case you forgot to shutdown properly, the Quepid DB has been deleted. To rein
 $ docker-compose run --rm app bin/rake db:setup
 $ docker-compose up -d
 ```
-
+### Quepid using MacOS on Apple Silicon M1 Chip
+In case you present problems starting Quepid's Docker containers on M1, please run the following command on your Mac
+``` sh
+$ softwareupdate --install-rosetta
+```
+Once you restart your computer modify the `docker-compose.prod.yml` file:
+* Switch MySQL database image to MariaDB on **quepid_db** service section
+``` yml
+services:
+  mysql:
+    container_name: quepid_db
+    image: mariadb
+    ports:
+      - 3306:3306
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+```
+* Add platform emulation field `platform: linux/amd64` on **quepid_app** service:
+``` yml
+app:
+    container_name: quepid_app
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    env_file:
+      - .env
+    ...
+```
+For reference: https://docs.docker.com/desktop/mac/apple-silicon/
 ### Other Commands
 
 Stop Quepid AND remove Quepid's database files on the file system:
