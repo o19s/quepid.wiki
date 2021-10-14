@@ -9,11 +9,12 @@ __Note:__ As of Solr 8.4.1, and the latest browser security enhancements, JSONP 
 ### Demo Solr Indexes with the TMDB dataset
 We now have a number of different versions of Solr deployed with the same TMDB dataset, as well as some others, which is useful if you have a new feature that you want to make sure is backwards compatible.
 solr:SolrRocks
- * http://quepid-solr.dev.o19s.com:8985/solr/tmdb/select?q=goonies is Solr 8.5
- * http://quepid-solr.dev.o19s.com:8985/solr/statedecoded/select?q=legal is Solr 8.5
- * http://quepid-solr.dev.o19s.com:8985/solr/icecat/select?q=samsung is Solr 8.5 + Querqy
- * http://quepid-solr.dev.o19s.com:8985/solr/url_for_primary_key/select?q=*:* is Solr 8.5 w/ URL as the id for a doc.
- * http://solr:SolrRocks@quepid-solr.dev.o19s.com:8985/solr/media/select?q=Example is Solr 8.5 w/ images and Basic Auth and http links
+ * https://quepid-solr.dev.o19s.com:8986/solr/tmdb/select?q=dune is Solr 8.10 with HTTPS support
+ * http://quepid-solr.dev.o19s.com:8985/solr/tmdb/select?q=goonies is Solr 8.10
+ * http://quepid-solr.dev.o19s.com:8985/solr/statedecoded/select?q=legal is Solr 8.10
+ * http://quepid-solr.dev.o19s.com:8985/solr/icecat/select?q=samsung is Solr 8.10 + Querqy
+ * http://quepid-solr.dev.o19s.com:8985/solr/url_for_primary_key/select?q=*:* is Solr 8.10 w/ URL as the id for a doc.
+ * http://solr:SolrRocks@quepid-solr.dev.o19s.com:8985/solr/media/select?q=Example is Solr 8.10 w/ images and Basic Auth and http links
  * http://quepid-solr.dev.o19s.com:8982/solr/tmdb/select?q=goonies is Solr 7.2
  * http://quepid-solr.dev.o19s.com:8982/solr/statedecoded/select?q=legal is Solr 7.2
  * http://quepid-solr.dev.o19s.com:8982/solr/icecat/select?q=samsung is Solr 7.2 + Querqy
