@@ -9,6 +9,7 @@ __Note:__ As of Solr 8.4.1, and the latest browser security enhancements, JSONP 
 ### Demo Solr Indexes with the TMDB dataset
 We now have a number of different versions of Solr deployed with the same TMDB dataset, as well as some others, which is useful if you have a new feature that you want to make sure is backwards compatible.
 solr:SolrRocks
+ * https://quepid-solr.dev.o19s.com/solr/tmdb/select?q=dune is Solr 8.10 with HTTPS and LetsEncrypt support
  * https://quepid-solr.dev.o19s.com:8986/solr/tmdb/select?q=dune is Solr 8.10 with HTTPS support
  * http://quepid-solr.dev.o19s.com:8985/solr/tmdb/select?q=goonies is Solr 8.10
  * http://quepid-solr.dev.o19s.com:8985/solr/statedecoded/select?q=legal is Solr 8.10
