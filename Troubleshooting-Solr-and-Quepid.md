@@ -33,7 +33,7 @@ As of Solr 8.4.1, Solr ships with more restrictive security options by default. 
 If your browser is set up with HTTPS Only mode, and you are connecting to a non HTTPS Solr, then of course it won't work ;-)
 
 ### Solr w/ Basic Auth
-If you are using Basic Authentication, ie a URL in the format of `[http|https]://[username:password@][host][:port]/solr/[collectionName]/select` then you will *NOT* be prompted by your browser to authenticate.  
+If you are using Basic Authentication, ie a URL in the format of `[http|https]://[username:password]@[host][:port]/solr/[collectionName]/select` then you will *NOT* be prompted by your browser to authenticate.  
 
 Otherwise, if you skip setting the username and password as part of the URL, then the browser will prompt you to login.
 
