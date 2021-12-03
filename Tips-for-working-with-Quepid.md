@@ -39,6 +39,23 @@ window.onclick = function(event) {
 };
 ```
 
+Here is an example of modifying the image thumbnail to provide a full link!
+```
+window.onclick = function(event) {
+  //console.log(event.target.classList);
+  if(event.target.classList.contains('toggleSign') || event.target.classList.contains('query')) {
+    var imgUrl;
+      $(".img-thumbnail").each(function(){
+      imgUrl =  $(this).attr("src");
+      if(imgUrl !== undefined && imgUrl.indexOf("http") == -1)
+      {
+          $(this).attr("src", "https://i.imgur.com" + $(this).attr("src"));
+      }      
+    });
+  }
+};
+```
+
 There are some blog posts that you may find valuable as well:
 
 * [Custom Scorers Howto](https://opensourceconnections.com/blog/2015/09/01/quepid-scores-with-custom-scorers/)
