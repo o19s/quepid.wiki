@@ -16,6 +16,29 @@
 `
 Copy these files and directories into the expected location like `volumes/mysql_data/quepid` and start your quepid application with mysql and redis.
 
+### Extending Custom Scorers
+
+A crazy use of a custom scorer is to change the Quepid UI!  Since a Custom Scorer is JavaScript, it can manipulate the site!
+
+Here is an example of making a relative URL that is in your search engine document a fully qualified URL:
+```
+window.onclick = function(event) {
+  if(event.target.classList.contains('toggleSign') || event.target.classList.contains('query')) {
+    var url;
+    $(".subLabel").each(function(){
+      console.log("Here we are:" + $(this).text());
+      
+      if($(this).text().indexOf("relative_image_url") > -1 ) {        
+        url = $(this).next().text();
+        if(url !== undefined && url.indexOf("http") == -1) {
+          $(this).next().html("<a target='_blank' href='https://i.imgur.com" + url +"'>https://i.imgur.com" + url + "</a>");
+        }
+      }
+    });
+  }
+};
+```
+
 There are some blog posts that you may find valuable as well:
 
 * [Custom Scorers Howto](https://opensourceconnections.com/blog/2015/09/01/quepid-scores-with-custom-scorers/)
