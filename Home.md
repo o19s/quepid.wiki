@@ -7,6 +7,7 @@ As of July 2019, Quepid is an open source project.   We're going to start consol
 ## Where to learn more about Quepid
 * [Quepid Marketing Site](https://quepid.com/), especially the [Tour](https://quepid.com/tour/) and [Why Quepid](https://quepid.com/why-quepid/) pages.
 * [How to Use Quepid](https://quepid.com/docs/) and the [tips and blogs](https://github.com/o19s/quepid/wiki/Tips-for-working-with-Quepid) resource page.
+* [Tutorials](https://quepid.com/tutorials/) for human raters, search engineers, and administrators.
 * [Installation Guide](https://github.com/o19s/quepid/wiki/Installation-Guide), which focuses on a production deploy, not a developer deploy.
 * [Project README](https://github.com/o19s/quepid/blob/master/README.md)
 * [Changelog](https://github.com/o19s/quepid/blob/master/CHANGELOG.md)
