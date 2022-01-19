@@ -37,6 +37,7 @@ If you are using Basic Authentication, ie a URL in the format of `[http|https]:/
 
 Otherwise, if you skip setting the username and password as part of the URL, then the browser will prompt you to login.
 
+Be aware of the fact that browsers behave differently. Using Chrome may block Quepid queries with embedded credentials without any details. See https://chromestatus.com/feature/5669008342777856 for reference. On the other hand, Firefox may work without issues.
 
 ## Workarounds
 The following workarounds are recommended to establish connectivity between Quepid and
