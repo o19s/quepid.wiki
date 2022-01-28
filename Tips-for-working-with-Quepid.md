@@ -16,9 +16,9 @@
 `
 Copy these files and directories into the expected location like `volumes/mysql_data/quepid` and start your quepid application with mysql and redis.
 
-### Extending Custom Scorers
+### Hacking Custom Scorers to CHANGE Search Result Presentation in Quepid!!!!
 
-A crazy use of a custom scorer is to change the Quepid UI!  Since a Custom Scorer is JavaScript, it can manipulate the site!
+A crazy use of a custom scorer is to change the Quepid UI!  Since a Custom Scorer is JavaScript, it can manipulate the actual Quepid site!
 
 Here is an example of making a relative URL that is in your search engine document a fully qualified URL:
 ```
