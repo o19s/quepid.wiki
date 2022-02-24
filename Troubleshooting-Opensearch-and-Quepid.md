@@ -12,7 +12,7 @@ It can be configured as desired.
       - "http.cors.allow-origin=/https?:\/\/localhost(:[0-9]+)?/"
 ```
 
-### Elasticsearch w/ Basic auth
+### Opensearch w/ Basic auth
 If you are using Basic Authentication, ie a URL in the format of `[http|https]://[username:password@][host][:port]/[collectionName]/_search` then you will need to add:	
 
 ```yml
