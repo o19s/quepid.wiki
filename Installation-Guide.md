@@ -38,7 +38,7 @@ The installation procedure involves the following steps:
 1. Download the production `docker-compose.prod.yml` template file via `wget https://raw.githubusercontent.com/o19s/quepid/master/docker-compose.prod.yml -O docker-compose.yml`
 2. Configure the **docker-compose.yml** file to customize the settings for your production environment.   Learn more by reading [Operating Documentation](https://github.com/o19s/quepid/blob/master/docs/operating_documentation.md).
 3. Run `docker-compose pull` to download all images required.
-3. Run `docker-compose up -d redis mysql` to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.
+3. Run `docker-compose up -d mysql` to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.
 3. Run `docker-compose run --rm app bin/rake db:setup` to setup an empty database with the schema.  If you get a connection error, wait a few more seconds to make sure MySql has started and try again.
 3. Run `docker-compose up -d` to start Quepid app.
 3. Browse to your server, i.e http://yourserver/ and after around 30 seconds on the first request you will be taken to the login screen.
@@ -92,6 +92,10 @@ $ docker-compose run --rm app bin/rake db:migrate
 $ docker-compose run --rm app bin/rake db:seed
 $ docker-compose up -d
 ```
+
+### Quepid with Google Analytics Tracking
+If you are using Google Analytics by setting the `QUEPID_GA` then you need to setup Redis.  See the `operating_docs.md` for more info.
+
 ### Quepid using WSL and Docker on Windows 10
 
 It is possible to run this setup, but it is important to shutdown docker properly before exiting WSl shell using:
