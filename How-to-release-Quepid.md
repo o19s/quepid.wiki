@@ -6,7 +6,7 @@ So releasing a new version of Quepid requires a number of steps, some that can o
 
 2. Go ahead and create the Release in Github, along with the tag.   Copy the relevant section in CHANGELOG.md into the notes.
 
-3. In the Heroku Console, go ahead and promote the most recent Staging Quepid setup to Production.  You will need to run any migrations via:
+3. In the Heroku Console, go ahead and promote the most recent Staging Quepid setup to Production.  Right now we need to do some extra steps (https://devcenter.heroku.com/articles/git) due to oauth/github/heroku issues.  You will need to run any migrations via:
 ```
 heroku run bin/rake db:migrate -a quepid
 heroku restart -a quepid
