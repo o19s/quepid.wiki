@@ -69,7 +69,7 @@ with Quepid.  We are working to supply such an option with Quepid itself.
 
 ### Allow CORS requests
 This is a tricky option because the CORS specification provides for allowing all hosts via
-a wildcard or only allowing a specific host.  Specifying multiple hosts is not supported within the header itself, however it can be supported by custom code that generates the header on the fly by checking a whitelist of domains.
+a wildcard or only allowing a specific host.  Specifying multiple hosts is not supported within the header itself, however it can be supported by custom code that generates the header on the fly by checking a allow list of domains.
 
 It is generally not recommended to permit a wildcard as that will enable any website with malicious Javascript to
 access your Solr instances.  If you're able to whitelist a domain via configuration, try adding the `app.quepid.com` domain.  If you need to use the wildcard you can follow the process documented [here](https://opensourceconnections.com/blog/2015/03/26/going-cross-origin-with-solr/).
