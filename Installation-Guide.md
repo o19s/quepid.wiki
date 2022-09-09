@@ -33,18 +33,28 @@ Quepid requires that the following ports be open on the target host.
 |Port|Protocol|Description|
 |---|---|---|
 |80|HTTP|Quepid app and core API accept HTTP requests on this port. You can change this port in the `docker-compose.yml` file.|
+|443|HTTPS|Quepid app and core API accept HTTPS requests on this port. You can change this port in the `docker-compose.yml` file.|
+
+Quepid needs to match the protocol the search engine endpoint uses. If this endpoint is not using TLS/SSL then the HTTP protocol will suffice.
+
+### System requirements
+Quepid requires a server with at least 1Gb memory and 1Gb swap. Server with a lot of users will require more resources.
 
 ## Installation Procedure
 
 The installation procedure involves the following steps:
 
 1. Download the production `docker-compose.prod.yml` template file via `wget https://raw.githubusercontent.com/o19s/quepid/master/docker-compose.prod.yml -O docker-compose.yml`
-2. Configure the **docker-compose.yml** file to customize the settings for your production environment.   Learn more by reading [Operating Documentation](https://github.com/o19s/quepid/blob/master/docs/operating_documentation.md).
-3. Run `docker-compose pull` to download all images required.
-3. Run `docker-compose up -d mysql` to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.
-3. Run `docker-compose run --rm app bin/rake db:setup` to setup an empty database with the schema.  If you get a connection error, wait a few more seconds to make sure MySql has started and try again.
-3. Run `docker-compose up -d` to start Quepid app.
-3. Browse to your server, i.e http://yourserver/ and after around 30 seconds on the first request you will be taken to the login screen.
+2. Download the Nginx configuration `wget https://raw.githubusercontent.com/o19s/quepid/main/nginx.conf`
+3. Create a directory with `mkdir .ssl` for your certificates
+4. Download `wget https://raw.githubusercontent.com/o19s/quepid/main/.ssl/localhost.crt -O ./.ssl/localhost.crt` and `wget https://raw.githubusercontent.com/o19s/quepid/main/.ssl/localhost.crt -O ./.ssl/localhost.key` when you are running Quepid on local machine. If you want to recreate the certificates for your localhost check https://github.com/o19s/quepid#id-like-to-test-ssl Or use your own if you want run Quepid on a server with a qualified domain name (make sure to check file names in step 5)
+5. Configure the **nginx.conf** file to use the name of your key that you are using. No change needed when using the key above on local machine.
+6. Configure the **docker-compose.yml** file to customize the settings for your production environment.   Learn more by reading [Operating Documentation](https://github.com/o19s/quepid/blob/master/docs/operating_documentation.md).
+7. Run `docker-compose pull` to download all images required.
+8. Run `docker-compose up -d mysql` to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.
+9. Run `docker-compose run --rm app bin/rake db:setup` to setup an empty database with the schema.  If you get a connection error, wait a few more seconds to make sure MySql has started and try again.
+10. Run `docker-compose up -d` to start Quepid app.
+11. Browse to your server, i.e http://localhost/ or http://yourdomain/ and after around 30 seconds on the first request you will be taken to the login screen.
 
 ### Create your Administrator user
 
