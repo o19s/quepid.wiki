@@ -4,7 +4,7 @@
 
 ## Elastic Cloud Accepting Browser Requests
 
-For adding CORS to your Elastic Cloud instance
+For adding CORS to your Elastic Cloud instance,
 1. Go to https://cloud.elastic.co/home
 2. In the deployment click on the gear icon next to your Elastic Cloud deployment
 3. Under your deployment name -> Click Edit
