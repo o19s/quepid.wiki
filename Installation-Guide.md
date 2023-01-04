@@ -73,21 +73,25 @@ when you are running Quepid on local machine. If you want to recreate the certif
 sudo docker-compose pull
 ```
 to download all images required.
+
 8. Run 
 ```
 sudo docker-compose up -d mysql
 ```
 to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.
+
 9. Run 
 ```
 sudo docker-compose run --rm app bin/rake db:setup
 ```
 to setup an empty database with the schema.  If you get a connection error, wait a few more seconds to make sure MySql has started and try again.
+
 10. Run 
 ```
 sudo docker-compose up -d
 ```
 to start Quepid app.
+
 11. Browse to your server, i.e [http://localhost/](http://localhost/) or http://yourdomain/ and after around 30 seconds on the first request you will be taken to the login screen.
 
 ### Create your Administrator user
