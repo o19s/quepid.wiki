@@ -140,7 +140,6 @@ $ docker-compose down
 $ docker-compose pull
 $ vim docker-compose.yml
 $ docker-compose run --rm app bin/rake db:migrate
-$ docker-compose run --rm app bin/rake db:seed
 $ docker-compose up -d
 ```
 
