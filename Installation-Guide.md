@@ -78,7 +78,7 @@ to download all images required.
 ```
 sudo docker-compose up -d mysql
 ```
-to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.
+to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.   You can run `sudo docker-compose logs -tf mysql` to monitor it and make sure it starts cleanly!
 
 9. Run 
 ```
