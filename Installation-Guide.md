@@ -140,7 +140,7 @@ $ docker-compose down
 $ docker-compose pull
 $ vim docker-compose.yml
 $ docker-compose up -d mysql
-$ sleep 10
+$ sleep 10  # let mysql start up!
 $ docker-compose run --rm app bin/rake db:migrate
 $ docker-compose up -d
 ```
