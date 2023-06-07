@@ -70,25 +70,25 @@ when you are running Quepid on local machine. If you want to recreate the certif
 
 7. Run
 ```
-sudo docker-compose pull
+docker-compose pull
 ```
 to download all images required.
 
 8. Run 
 ```
-sudo docker-compose up -d mysql
+docker-compose up -d mysql
 ```
 to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.   You can run `sudo docker-compose logs -tf mysql` to monitor it and make sure it starts cleanly!
 
 9. Run 
 ```
-sudo docker-compose run --rm app bin/rake db:setup
+docker-compose run --rm app bin/rake db:setup
 ```
 to setup an empty database with the schema.  If you get a connection error, wait a few more seconds to make sure MySql has started and try again.
 
 10. Run 
 ```
-sudo docker-compose up -d
+docker-compose up -d
 ```
 to start Quepid app.
 
@@ -99,13 +99,13 @@ to start Quepid app.
 Various functions of Quepid, such as setting default scorers, or looking at user data are only available to users who are marked as *Administrator*.  When you first set up Quepid you don't have a Administrator.  To create a new administrator from scratch run:
 
 ```
-sudo docker-compose run app thor user:create -a admin@example.com Administrator mysuperstrongpassword
+docker-compose run app thor user:create -a admin@example.com Administrator mysuperstrongpassword
 ```
 This user then can grant administrator privileges through the Quepid app.
 
 If you have an existing account that you want to make administrator, run:
 ```
-sudo docker-compose run app thor user:grant_administrator admin@example.com 
+docker-compose run app thor user:grant_administrator admin@example.com 
 ```
 
 
