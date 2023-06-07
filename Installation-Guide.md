@@ -139,6 +139,8 @@ To update Quepid, stop the existing Quepid instance, pull the latest image, and 
 $ docker-compose down
 $ docker-compose pull
 $ vim docker-compose.yml
+$ docker-compose up -d mysql
+$ sleep 10
 $ docker-compose run --rm app bin/rake db:migrate
 $ docker-compose up -d
 ```
