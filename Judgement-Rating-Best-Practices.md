@@ -35,7 +35,7 @@ A ‘2’ (good) is for relevant results in response to an exploratory or survey
 
 
 Only the following documents would each score a ‘2’ for the query gaming keyboard
-![gaming keyboard](https://github.com/o19s/quepid/raw/master/docs/image_2.png)
+![gaming keyboard](https://raw.githubusercontent.com/o19s/quepid/main/docs/image_2.png)
 
 ________________
 ## What’s a 1 (fair)?
@@ -46,7 +46,7 @@ A ‘1’ (fair) is used for results that are likely not relevant for the query,
 
 
 As an example query gaming mouse, I would score the mouse pads as a ‘1’ in this query, but only because there are gaming mice in the resultset!
-![gaming mouse](https://github.com/o19s/quepid/raw/master/docs/image_1.png)
+![gaming mouse](https://raw.githubusercontent.com/o19s/quepid/main/docs/image_1.png)
 ________________
 ## What’s a 0 (poor)?
 Customer feeling: _"These results are terrible! Maybe I’ll look somewhere else."_
@@ -56,4 +56,4 @@ Customer feeling: _"These results are terrible! Maybe I’ll look somewhere else
 
 
 For example, the current results are poor for the query computer
-![computer](https://github.com/o19s/quepid/raw/master/docs/image_0.png)
+![computer](https://raw.githubusercontent.com/o19s/quepid/main/docs/image_0.png)
