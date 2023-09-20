@@ -24,7 +24,7 @@ A ‘3’ (perfect) is usually reserved for exact results in response to a targe
 
 This one result in the first position would be scored a ‘3’ for the query
 *samsung 65" 8k flat screen*
-![samsung 65" 8k flat screen](https://github.com/o19s/quepid/raw/master/docs/image_3.png)
+![samsung 65" 8k flat screen](https://raw.githubusercontent.com/o19s/quepid/main/docs/image_3.png)
 ________________
 
 ## What’s a 2 (good)?
