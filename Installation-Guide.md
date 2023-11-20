@@ -1,6 +1,6 @@
 This page is for folks who don't want to use the hosted Quepid at http://www.quepid.com/.   
 
-_This page is a work in progress, and is meant for use with Quepid 6.2.0 release and newer.   Feedback appreciated!_
+Once you have Quepid installed, see https://github.com/o19s/quepid/blob/main/docs/operating_documentation.md on how to customize your setup.
 
 # Install Types
 ## Heroku Install
