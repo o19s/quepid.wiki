@@ -14,7 +14,7 @@ solr:SolrRocks
  * http://quepid-solr.dev.o19s.com:8985/solr/tmdb/select?q=goonies is Solr 8.11
  * http://quepid-solr.dev.o19s.com:8985/solr/statedecoded/select?q=legal is Solr 8.11
  * http://quepid-solr.dev.o19s.com:8985/solr/url_for_primary_key/select?q=: is Solr 8.11 w/ URL as the id for a doc.
- * http://solr:SolrRocks@quepid-solr.dev.o19s.com:8985/solr/media/select?q=Example is Solr 8.11 w/ images and Basic Auth and http links
+ * http://quepid-solr.dev.o19s.com:8985/solr/media/select?q=Example is Solr 8.11 w/ images and Basic Auth setting `solr:SolrRocks` and http links
  * http://quepid-solr.dev.o19s.com:8987/solr/tmdb/select?q=legal is Solr 9.0
 
 ### Highlighting of Results in Quepid Results Page
