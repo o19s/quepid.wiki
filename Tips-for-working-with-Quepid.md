@@ -1,5 +1,6 @@
 1. Did you know you can add multiple queries at once by separating them with a `;` character? Go ahead and try out `star wars;star trek` in the Add Query field.
 1. When importing CSV files with special characters like á, make sure to use UTF-8 encoding. 
+1. Want to disable the snippeting that Quepid does on a long field?  Specify that you want the unabridged content via `unabridged:body_text`.
 1. You can add a thumbnail image to each document result via `thumb:poster_path`, this assumes you have the full url in the field `poster_path` in your document.  If you have a RELATIVE url, then you can specify your http root via some json: `{"name": "poster_path", "type":"thumb", "prefix": "https://www.example.org/images/thumbs"}` in place of `thumb:poster_path`.
 1. You can add a larger image to each document result via `image:poster_path`, this assumes you have the full url in the field `poster_path` in your document.  If you have a RELATIVE url, then you can specify your http root via some json: `{"name": "poster_path", "type":"image", "prefix": "https://www.example.org/images"}` in place of `image:poster_path`.
 1. If you have an audio/image/video URL, you can embed in in the result listing via `media:field_name`
