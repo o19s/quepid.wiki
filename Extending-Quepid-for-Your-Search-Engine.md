@@ -1,6 +1,6 @@
 To extend Quepid, you need to actually update two open source projects. [Splainer-Search](https://github.com/o19s/splainer-search) is the underlying interface to various search engines.   It is used by both Quepid and a sister project Splainer, which you can check out at http://splainer.io.  
 
-@sumitsarkar recently added Algolia support to Quepid, and did it in a way that is a great model for others to follow.
+Recently [Sumit Sarkar](https://github.com/sumitsarkar) added Algolia support to Quepid, and did it in a way that is a great model for others to follow.
 
 Here is the PR for adding Algolia support to Splainer-search: https://github.com/o19s/splainer-search/pull/145
 
