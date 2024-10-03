@@ -68,3 +68,4 @@ There are some blog posts that you may find valuable as well:
 * [Introducing the Show Only Rated toggle in Quepid](https://opensourceconnections.com/blog/2020/12/21/introducing-the-show-only-rated-toggle-in-quepid/)
 * [How to write a Unit Tests against Search Results](https://opensourceconnections.com/blog/2014/12/09/quepid-write-tests-against-your-search-results/)
 * [Make Quepid Talk to your .NET Search API](https://opensourceconnections.com/blog/2022/05/05/make-quepid-talk-to-your-net-search-api/)
+* [Evaluating Solr Vector Search With Quepid](https://sease.io/2024/10/evaluating-solr-vector-search-with-quepid.html)
