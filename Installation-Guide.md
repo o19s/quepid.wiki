@@ -13,7 +13,7 @@ Quepid can be deployed as several Docker containers. You can therefore deploy it
 
 ## Kubernetes Install
 
-There is a project https://github.com/frutik/quepid-kubernete to help you install on Kubernetes.   
+There is a project https://github.com/frutik/quepid-kubernetes to help you install on Kubernetes.   
 
 ## AWS Install
 
