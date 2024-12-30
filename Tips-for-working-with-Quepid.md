@@ -69,3 +69,4 @@ There are some blog posts that you may find valuable as well:
 * [How to write a Unit Tests against Search Results](https://opensourceconnections.com/blog/2014/12/09/quepid-write-tests-against-your-search-results/)
 * [Make Quepid Talk to your .NET Search API](https://opensourceconnections.com/blog/2022/05/05/make-quepid-talk-to-your-net-search-api/)
 * [Evaluating Solr Vector Search With Quepid](https://sease.io/2024/10/evaluating-solr-vector-search-with-quepid.html)
+* [Why Setting up Quepid for Vector Search Eval went Wrong](https://frutik.medium.com/why-setting-up-quepid-for-vector-search-evaluation-went-wrong-5fd0a90621f4)
