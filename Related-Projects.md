@@ -6,6 +6,7 @@ This page lists some closely related projects:
 * Make Quepid part of your CI/CD process with [AgentQ](https://github.com/o19s/agent_q/)
 * Quepid can export and import to Rated Ranking Evaluator, a similar tool [RRE](https://github.com/SeaseLtd/rated-ranking-evaluator)
 * Deploying Quepid with Kubernetes: https://github.com/frutik/quepid-kubernetes
+* The Unofficial API to Quepid!  https://github.com/frutik/quepid-api-unofficial.
 
 
 # Other Quepid Repos
