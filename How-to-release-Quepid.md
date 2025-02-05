@@ -15,7 +15,7 @@ heroku restart -a quepid # or quepid-staging ;-)
 
 4. Tag and deploy production optimized Quepid Docker image using `Dockerfile.prod` to Docker Hub (https://hub.docker.com/repository/docker/o19s/quepid):
 ```
-export QUEPID_VERSION=6.0.1   # or add -dev or -test
+export QUEPID_VERSION=8.0.0   # or add -dev or -rc
 ```
 
 And run:
