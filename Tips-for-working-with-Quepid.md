@@ -71,3 +71,4 @@ There are some blog posts that you may find valuable as well:
 * [Evaluating Solr Vector Search With Quepid](https://sease.io/2024/10/evaluating-solr-vector-search-with-quepid.html)
 * [Why Setting up Quepid for Vector Search Eval went Wrong](https://frutik.medium.com/why-setting-up-quepid-for-vector-search-evaluation-went-wrong-5fd0a90621f4).  (part 1)
 * Using Vectors in Quepid! [Oops I did it!](https://frutik.medium.com/oops-i-did-it-76ff089ac7e4). (part 2)
+* [Hacking Quepid to test search relevance on any website](https://thesearchjuggler.com/hacking-quepid-to-test-search-relevance/)
