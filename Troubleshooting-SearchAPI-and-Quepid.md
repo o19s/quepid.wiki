@@ -1,0 +1,3 @@
+This is a place holder page for more content....
+
+However, until we get more content, please see the wonderful blog post: https://thesearchjuggler.com/hacking-quepid-to-test-search-relevance/
