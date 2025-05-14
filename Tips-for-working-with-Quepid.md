@@ -1,3 +1,5 @@
+# Tips and Tricks
+
 1. Did you know you can add multiple queries at once by separating them with a `;` character? Go ahead and try out `star wars;star trek` in the Add Query field.
 1. When importing CSV files with special characters like á, make sure to use UTF-8 encoding. 
 1. Want to disable the snippeting that Quepid does on a long field?  Specify that you want the unabridged content via `unabridged:body_text`.
@@ -58,6 +60,8 @@ window.onclick = function(event) {
   }
 };
 ```
+
+# Blog Posts About Quepid
 
 There are some blog posts that you may find valuable as well:
 
