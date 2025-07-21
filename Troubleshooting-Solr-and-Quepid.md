@@ -13,7 +13,8 @@ solr:SolrRocks
  * https://quepid-solr.dev.o19s.com:8986/solr/tmdb/select?q=dune is Solr 8.11 with HTTPS support
  * http://quepid-solr.dev.o19s.com:8985/solr/tmdb/select?q=goonies is Solr 8.11
  * http://quepid-solr.dev.o19s.com:8985/solr/statedecoded/select?q=legal is Solr 8.11
- * http://quepid-solr.dev.o19s.com:8985/solr/url_for_primary_key/select?q=: is Solr 8.11 w/ URL as the id for a doc.
+ * `http://quepid-solr.dev.o19s.com:8985/solr/url_for_primary_key/select?q=*:*` is Solr 8.11 w/ URL as the id for a doc.
+   * http://quepid-solr.dev.o19s.com:8985/solr/url_for_primary_key/select?q=foo_obj.foo_metric:11
  * http://quepid-solr.dev.o19s.com:8985/solr/media/select?q=Example is Solr 8.11 w/ images and Basic Auth setting `solr:SolrRocks` or `eric:pa$$word` and http links
     * Make sure you use the query "example" to find a matching document.
 
