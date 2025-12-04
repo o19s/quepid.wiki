@@ -20,6 +20,12 @@ export QUEPID_VERSION=8.0.0   # or add -dev or -rc
 
 And run:
 
+*DO we need to use buildx now on apple silicon?*
+```
+docker buildx build --platform linux/amd64,linux/arm64 --build-arg QUEPID_VERSION_VARIABLE=$QUEPID_VERSION -t o19s/quepid:$QUEPID_VERSION -t o19s/quepid:latest -f Dockerfile.prod .
+
+```
+
 ```
 docker build --build-arg QUEPID_VERSION_VARIABLE=$QUEPID_VERSION -t o19s/quepid:$QUEPID_VERSION -t o19s/quepid:latest -f Dockerfile.prod .
 
