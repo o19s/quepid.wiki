@@ -16,3 +16,4 @@ There are some blog posts that you may find valuable as well:
 * [Making search relevance judgements is BORING  so let’s get AI to do it](https://thesearchjuggler.com/relevance-judgements-are-boring-so-lets-get-ai-to-do-it/)
 * [Evaluating search in the era of semantic search and GenAI](https://docs.google.com/presentation/d/1D3gjJvbfHu6hwYW0DSlg2BefbOaMvfWpGEYgwMttavg/edit#slide=id.p)
 * [Creating Judgement Lists with Quepid](https://www.elastic.co/search-labs/blog/quepid-judgement-lists)
+* [How to securely hook up Quepid to Vespa](https://thesearchjuggler.com/how-to-securely-hook-up-quepid-to-vespa/)
