@@ -37,5 +37,5 @@ The `-L` parameter is critical, the `-i` is machine-dependent.
 ## Demo Opensearch Indexes with the TMDB dataset
 We now have a setup of Opensearch deployed with the TMDB dataset using some basic aut.
 
-* `https://reader:reader@quepid-opensearch.dev.o19s.com:9200/tmdb/_search` is Opensearch v1.2.4
+* https://reader:reader@quepid-opensearch.dev.o19s.com:9200/tmdb/_search is Opensearch v2.6.0 with self signed TLS certificate
 
