@@ -39,5 +39,5 @@ We now have a setup of Opensearch deployed with the TMDB dataset using some basi
 
 * https://reader:reader@quepid-opensearch.dev.o19s.com:9200/tmdb/_search is Opensearch v2.6.0 with self signed TLS certificate
 
-Cross-origin requests are allowed (over HTTP or HTTPS) from the Quepid staging site (`quepid-staging.herokuapp.com`), any Heroku PR review app (`quepid-pr-<N>.herokuapp.com`), the dev environment (`quepid.dev.o19s.com`), the production app (`go.quepidapp.com`), and a local development server on `localhost:3000`.
+Cross-origin requests are allowed (over HTTP or HTTPS) from the Quepid staging site (`quepid-staging.herokuapp.com`), any Heroku PR review app (`quepid-pr-<N>.herokuapp.com`), the dev environment (`quepid.dev.o19s.com`), the production app (`go.quepidapp.com`), and a local development server on `localhost:3000`.   Otherwise you must use the Proxy setting.
 
