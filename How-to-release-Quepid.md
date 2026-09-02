@@ -27,9 +27,24 @@ docker push o19s/quepid:$QUEPID_VERSION
 docker push o19s/quepid:latest
 ```
 
-5. Update the [Chorus](https://github.com/querqy/chorus) Docker Compose script for the new version.   This is a great "last chance" option to test the release version of Quepid.  Recommended if you have migrations or other setup changes in a release.  See the lessons learned from releases 6.3.1.1 and 6.3.1.2 ;-)
+5. Smoke-test the image you just pushed against **both** supported databases before anyone pulls `:latest`. Quepid's `Dockerfile.prod` supports either MySQL or SQLite at runtime via `DATABASE_URL`, and neither the Heroku deploy in step 3 (MySQL-only) nor a plain `docker buildx build` in step 4 actually exercises either path end to end - a broken `db:setup`/boot sequence on either adapter will otherwise only surface once a user hits it.
 
-6. Make an announcement on Relevance Slack #quepid channel and on Twitter to [@quepid_search](https://twitter.com/quepid_search).
+   **SQLite:**
+   ```
+   docker run -d -p 3080:3000 -e RAILS_ENV=production \
+     -e SECRET_KEY_BASE=$(openssl rand -hex 64) \
+     -e DATABASE_URL=sqlite3:storage/production.sqlite3 \
+     -e RAILS_SERVE_STATIC_FILES=true -e PORT=3000 \
+     o19s/quepid:$QUEPID_VERSION
+   ```
+   Confirm it boots, `db:setup` runs cleanly against a fresh volume, and you can sign up/log in at http://localhost:3080.
+
+   **MySQL:**
+   Bring up `docker-compose.prod.yml` (pointed at the new tag) and confirm the same - fresh `db:setup`, sign up, log in.
+
+6. Update the [Chorus](https://github.com/querqy/chorus) Docker Compose script for the new version.   This is a great "last chance" option to test the release version of Quepid.  Recommended if you have migrations or other setup changes in a release.  See the lessons learned from releases 6.3.1.1 and 6.3.1.2 ;-)
+
+7. Make an announcement on Relevance Slack #quepid channel and on Twitter to [@quepid_search](https://twitter.com/quepid_search).
 
 
 
