@@ -22,7 +22,12 @@ Using AWS? We have some CloudFormation scripts to help you get started: https://
 
 ## Database 
 
-Quepid is only tested with MySQL, and specifically, with the version of MySQL in the `docker-compose.yml` file.  People have used AWS RDS as the database backend successfully with Quepid instead of the local MySQL.  It would be a significant effort to having the CI/CD processes to support Postgres and other databases, however the community would welcome that!
+Quepid's Docker image supports two database adapters, chosen at runtime via the `DATABASE_URL` environment variable, and both are exercised in CI:
+
+* **MySQL** - the default, and what the `docker-compose.prod.yml` template below provisions out of the box. People have used AWS RDS as the database backend successfully with Quepid instead of the local MySQL container.
+* **SQLite** - an embedded, no-separate-server database well suited to a single-instance/solo deployment. Set `DATABASE_URL=sqlite3:storage/production.sqlite3` on the `app` service to use it. If you go this route with `docker-compose`, you'll need to also add a volume mount for `storage/` (e.g. `./volumes/quepid_storage:/rails/storage`) so the database survives `docker-compose down`/image updates, and remove the `depends_on: mysql` entry and the `mysql` service itself, since they're not needed. If you'd rather not hand-edit the compose file, a plain `docker run -e DATABASE_URL=sqlite3:storage/production.sqlite3 ...` against the image works too, and is the simpler path for a SQLite-only deployment.
+
+It would be a significant effort to have the CI/CD processes support Postgres and other databases, however the community would welcome that!
 
 ## Hosting behind a context path
 Set the `RAILS_RELATIVE_URL_ROOT` environment variable for the app container to host inside a subfolder.
@@ -75,17 +80,19 @@ docker-compose pull
 ```
 to download all images required.
 
-8. Run 
+8. If using MySQL (the default), run 
 ```
 docker-compose up -d mysql
 ```
 to start the dependencies.  Count to 10 to give them a chance to fire up! If you're running on Windows make sure to share the volume drive in docker settings.   You can run `sudo docker-compose logs -tf mysql` to monitor it and make sure it starts cleanly!
 
+   If you configured SQLite instead per the [Database](#database) section above, there's no separate database container to start - skip this step.
+
 9. Run 
 ```
 docker-compose run --rm app bin/rake db:setup
 ```
-to setup an empty database with the schema.  If you get a connection error, wait a few more seconds to make sure MySql has started and try again.
+to setup an empty database with the schema.  If you get a connection error on MySQL, wait a few more seconds to make sure MySql has started and try again.
 
 10. Run 
 ```
@@ -200,6 +207,8 @@ Stop Quepid AND remove Quepid's database files on the file system:
 $ docker-compose down
 $ rm -r ./volumes/mysql_data
 ```
+(If you're running SQLite instead, remove your `storage/` volume mount's directory on the host instead of `./volumes/mysql_data`.)
+
 ** Warning you will lose your data!!! **
 
 
