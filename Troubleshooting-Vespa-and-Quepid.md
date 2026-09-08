@@ -6,12 +6,14 @@ Vespa isn't a native engine type in Quepid the way Solr/Elasticsearch/OpenSearch
 
 - Search engine: `Custom Search API`
 - Endpoint URL: your Vespa query endpoint, e.g. `https://<app>.<tenant>.z.vespa-app.cloud/search/` (Vespa Cloud) or `http://<host>:8080/search/` (self-hosted)
-- API method: `GET`
-- Query Pattern: a YQL query with `#$query##` as the placeholder Quepid substitutes with each query's text, e.g.:
+- API method: `POST` — a JSON request body, not a query string. This matters once queries grow long (e.g. an "Already Rated Documents" ID-filter lookup with many ratings), which a GET's URL-length limit would eventually break.
+- Query Pattern: a **JSON** body (it has to parse as JSON — Quepid decides how to substitute `#$query##`/curator vars based on whether this string starts with `{`) with `#$query##` as the placeholder Quepid substitutes with each query's text, e.g.:
 
+  ```json
+  {"yql": "select * from <your_schema> where title contains \"#$query##\" or overview contains \"#$query##\"", "ranking.profile": "bm25"}
   ```
-  yql=select * from <your_schema> where title contains "#$query##" or overview contains "#$query##"
-  ```
+
+  This uses YQL, but Vespa's [JSON Query Language](https://docs.vespa.ai/en/reference/querying/json-query-language.html) works too — see below.
 
 - Mapper code — paste this in as-is. It only relies on Vespa's fixed response envelope (`root.fields.totalCount`, `root.children[].id`/`.relevance`/`.fields`), so it works against any Vespa schema without editing:
 
@@ -40,6 +42,26 @@ Vespa isn't a native engine type in Quepid the way Solr/Elasticsearch/OpenSearch
   ```
 
   Every raw field returned by Vespa ends up available both at the top level of the mapped doc (`title`, `overview`, ...) and nested under `fields` (`fields.title`, `fields.overview`, ...) — use whichever your case's **field_spec** is easiest with, e.g. `id:id title:title sub:overview`.
+
+## YQL vs. JSON Query Language
+
+Quepid doesn't care which query language your `query_params` body uses — it treats the whole thing as an opaque JSON blob (curator-var/`#$query##` substitution, then a plain `JSON.parse`), POSTs it to your endpoint verbatim, and Vespa returns the exact same response envelope either way. So if you'd rather build queries programmatically instead of hand-writing YQL strings, swap the `"yql"` key for Vespa's [JSON Query Language](https://docs.vespa.ai/en/reference/querying/json-query-language.html)'s `"select"` key — same result, different syntax:
+
+```json
+{
+  "select": {
+    "where": {
+      "or": [
+        {"contains": ["title", "#$query##"]},
+        {"contains": ["overview", "#$query##"]}
+      ]
+    }
+  },
+  "ranking.profile": "bm25"
+}
+```
+
+This is exactly equivalent to the YQL example above (same movies, same result counts, same `bm25` ranking) — verified against the demo endpoint below. `hits`/`offset` (pagination) and `ranking.profile` are independent top-level request params in both cases, so nothing else about your setup changes.
 
 ## Authentication
 
@@ -85,8 +107,8 @@ We have a small Vespa Cloud app deployed with ~500 popular movies from the TMDB 
 
 * `https://a119b8dc.eb5f2dd2.z.vespa-app.cloud/search/` — schema `movies` (`title`, `overview`, `tagline`, `directors`, `cast`, `genres`, `release_date`, `poster_path`, `vote_average`, `vote_count`)
 
-Sample query pattern used by the demo:
+Sample query pattern used by the demo (POST body, `id_field: movie_id` — Vespa's own envelope id like `id:movies:movies::603` isn't itself filterable, so the case's id field points at the schema's own `movie_id` attribute instead):
 
-```
-yql=select * from movies where title contains "#$query##" or overview contains "#$query##"&ranking.profile=bm25
+```json
+{"yql": "select * from movies where title contains \"#$query##\" or overview contains \"#$query##\"", "ranking.profile": "bm25"}
 ```
