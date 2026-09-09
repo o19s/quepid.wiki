@@ -6,6 +6,24 @@ Quepid talks to Solr using the JSONP method, which basically means sending a big
 
 __Note:__ As of Solr 8.4.1, and the latest browser security enhancements, JSONP may also require additional configuration.  Please review the [Connectivity](#connectivity) section for more information.
 
+### Solr's JSON Query DSL
+
+Besides the classic `q=...&fq=...` key/value query params, Quepid also supports Solr's [JSON Query DSL](https://solr.apache.org/guide/solr/latest/query-guide/json-query-dsl.html). To use it, just put a JSON body as the Try's Query Params instead of key/value pairs, e.g.:
+
+```json
+{
+  "query": "title:hello",
+  "filter": "category:electronics"
+}
+```
+
+Quepid detects that the query params are JSON and automatically sends it as a POST request instead of using JSONP - unlike classic mode, this means it needs the same CORS (or proxy) setup described in the [Connectivity](#connectivity) section below, since JSONP's CORS-bypassing trick doesn't apply to a real POST body.
+
+A couple of things to keep in mind when authoring a JSON Query DSL try:
+ * `fields` and `limit` are filled in from the case's field list / number of rows if you don't set them yourself.
+ * Request-handler params like `debug` or `echoParams` have no bare top-level key in Solr's JSON Request API - they need to live nested under a `"params"` key instead. Quepid adds `"params": {"echoParams": "all"}` for you automatically if you don't set it.
+ * Filtering to only rated documents (the "Show only rated" toggle) uses the `filter` key rather than classic mode's `fq`.
+
 ### Demo Solr Indexes with the TMDB dataset
 We now have a number of different versions of Solr deployed with the same TMDB dataset, as well as some others, which is useful if you have a new feature that you want to make sure is backwards compatible.
 solr:SolrRocks
