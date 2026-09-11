@@ -2,6 +2,8 @@ This page is for folks who don't want to use the hosted Quepid at http://www.que
 
 Once you have Quepid installed, see https://github.com/o19s/quepid/blob/main/docs/operating_documentation.md on how to customize your setup.
 
+Looking for a more guided, step-by-step walkthrough instead? See [How to Deploy Quepid Locally](https://quepid-docs.dev.o19s.com/2/quepid/61/how-to-deploy-quepid-locally) and [How to Deploy Quepid on Digital Ocean](https://quepid-docs.dev.o19s.com/2/quepid/36/how-to-deploy-quepid-on-digital-ocean) in the user manual.
+
 # Install Types
 ## Heroku Install
 
