@@ -12,7 +12,20 @@ If you just want to explore Quepid, pick the **Qdrant** tile and leave everythin
 https://e23a5023-4f5c-492e-baa4-5b8dccf08dca.europe-west6-0.gcp.cloud.qdrant.io/collections/tmdb/points/query
 ```
 
-It's shared by everyone who picks the tile and is locked to read-only, so feel free to search it as much as you like — you can't affect anyone else's data. If you want the API key that goes with it (e.g. to poke at the collection outside Quepid), open the **Qdrant** tile in the wizard and look at the pre-filled **Custom Headers** field.
+It's shared by everyone who picks the tile and is locked to read-only, so feel free to search it as much as you like — you can't affect anyone else's data. Here's the read-only API key, if you want to poke at the collection directly (e.g. with `curl`) instead of going through Quepid:
+
+```
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOlt7ImNvbGxlY3Rpb24iOiJ0bWRiIiwiYWNjZXNzIjoiciJ9XSwic3ViamVjdCI6ImFwaS1rZXk6MTE0MjFhOTgtMGYzZi00YWFhLWI0MzYtMDg1YWJlODhhYmY3In0.sHTEd9DDdXirQ2MiY-OMAm5y5-bW5LJAtNFWezqUbfI
+```
+
+For example:
+
+```bash
+curl -X POST "https://e23a5023-4f5c-492e-baa4-5b8dccf08dca.europe-west6-0.gcp.cloud.qdrant.io/collections/tmdb/points/query" \
+  -H "api-key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOlt7ImNvbGxlY3Rpb24iOiJ0bWRiIiwiYWNjZXNzIjoiciJ9XSwic3ViamVjdCI6ImFwaS1rZXk6MTE0MjFhOTgtMGYzZi00YWFhLWI0MzYtMDg1YWJlODhhYmY3In0.sHTEd9DDdXirQ2MiY-OMAm5y5-bW5LJAtNFWezqUbfI" \
+  -H 'Content-Type: application/json' \
+  -d '{"query": {"nearest": {"text": "space rebels", "model": "qdrant/bm25"}}, "using": "bm25", "with_payload": true, "limit": 5}'
+```
 
 ## Connecting your own Qdrant cluster
 
