@@ -6,6 +6,14 @@ This page covers the **Qdrant** tile in Quepid's Create a Case wizard: connectin
 
 If you just want to explore Quepid, pick the **Qdrant** tile and leave everything as-is — it's already pointed at a small, read-only demo movie collection we host, so it works with zero setup. Use this to get a feel for Quepid before wiring up your own data.
 
+**Demo account:** the tile connects to a Qdrant Cloud collection called `tmdb`, loaded with a few hundred movies from [The Movie Database](https://www.themoviedb.org/) (title, overview, cast, poster, etc.):
+
+```
+https://e23a5023-4f5c-492e-baa4-5b8dccf08dca.europe-west6-0.gcp.cloud.qdrant.io/collections/tmdb/points/query
+```
+
+It's shared by everyone who picks the tile and is locked to read-only, so feel free to search it as much as you like — you can't affect anyone else's data. If you want the API key that goes with it (e.g. to poke at the collection outside Quepid), open the **Qdrant** tile in the wizard and look at the pre-filled **Custom Headers** field.
+
 ## Connecting your own Qdrant cluster
 
 When you pick the **Qdrant** tile and choose "Create a new Search Endpoint," you'll fill in a few fields:
