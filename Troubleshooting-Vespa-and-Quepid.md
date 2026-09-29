@@ -1,114 +1,101 @@
-# Connecting Vespa to Quepid
+# Troubleshooting Vespa and Quepid
 
-Vespa isn't a native engine type in Quepid the way Solr/Elasticsearch/OpenSearch are — you connect it via the generic **Search API** (`Custom Search API`) engine type, which lets you paste in a small JavaScript mapper that translates Vespa's response shape into what Quepid expects. The wizard's **Vespa** tile is a convenience preset pointed at our own read-only TMDB demo (see below); to use *your own* Vespa app, pick **Custom Search API** in the wizard and follow the setup below — it's the same mapper code either way.
+This page covers the **Vespa** tile in Quepid's Create a Case wizard: connecting it to your own Vespa app, and fixing the problems people run into most often.
 
-## Search API + Mapper Code
+## Try the demo first
 
-- Search engine: `Custom Search API`
-- Endpoint URL: your Vespa query endpoint, e.g. `https://<app>.<tenant>.z.vespa-app.cloud/search/` (Vespa Cloud) or `http://<host>:8080/search/` (self-hosted)
-- API method: `POST` — a JSON request body, not a query string. This matters once queries grow long (e.g. an "Already Rated Documents" ID-filter lookup with many ratings), which a GET's URL-length limit would eventually break.
-- Query Pattern: a **JSON** body (it has to parse as JSON — Quepid decides how to substitute `#$query##`/curator vars based on whether this string starts with `{`) with `#$query##` as the placeholder Quepid substitutes with each query's text, e.g.:
+If you just want to explore Quepid, pick the **Vespa** tile and leave everything as-is — it's already pointed at a small, read-only demo movie collection we host, so it works with zero setup. Use this to get a feel for Quepid before wiring up your own data.
 
-  ```json
-  {"yql": "select * from <your_schema> where title contains \"#$query##\" or overview contains \"#$query##\"", "ranking.profile": "bm25"}
-  ```
+**Demo account:** the tile connects to a Vespa Cloud app with ~500 popular movies from [The Movie Database](https://www.themoviedb.org/) (title, overview, tagline, directors, cast, genres, release date, poster, ratings):
 
-  This uses YQL, but Vespa's [JSON Query Language](https://docs.vespa.ai/en/reference/querying/json-query-language.html) works too — see below.
-
-- Mapper code — paste this in as-is. It only relies on Vespa's fixed response envelope (`root.fields.totalCount`, `root.children[].id`/`.relevance`/`.fields`), so it works against any Vespa schema without editing:
-
-  ```js
-  numberOfResultsMapper = function (data) {
-    return data.root.fields.totalCount;
-  };
-
-  docsMapper = function (data) {
-    var docs = [];
-    var count = data.root.fields.totalCount;
-
-    if (count > 0 && data.root.children) {
-      data.root.children.forEach(function (child) {
-        var fields = Object.assign({}, child.fields);
-        fields.score = child.relevance;
-        docs.push(Object.assign({
-          id: child.id,
-          fields: fields
-        }, fields));
-      });
-    }
-
-    return docs;
-  };
-  ```
-
-  Every raw field returned by Vespa ends up available both at the top level of the mapped doc (`title`, `overview`, ...) and nested under `fields` (`fields.title`, `fields.overview`, ...) — use whichever your case's **field_spec** is easiest with, e.g. `id:id title:title sub:overview`.
-
-## YQL vs. JSON Query Language
-
-Quepid doesn't care which query language your `query_params` body uses — it treats the whole thing as an opaque JSON blob (curator-var/`#$query##` substitution, then a plain `JSON.parse`), POSTs it to your endpoint verbatim, and Vespa returns the exact same response envelope either way. So if you'd rather build queries programmatically instead of hand-writing YQL strings, swap the `"yql"` key for Vespa's [JSON Query Language](https://docs.vespa.ai/en/reference/querying/json-query-language.html)'s `"select"` key — same result, different syntax:
-
-```json
-{
-  "select": {
-    "where": {
-      "or": [
-        {"contains": ["title", "#$query##"]},
-        {"contains": ["overview", "#$query##"]}
-      ]
-    }
-  },
-  "ranking.profile": "bm25"
-}
+```
+https://a119b8dc.eb5f2dd2.z.vespa-app.cloud/search/
 ```
 
-This is exactly equivalent to the YQL example above (same movies, same result counts, same `bm25` ranking) — verified against the demo endpoint below. `hits`/`offset` (pagination) and `ranking.profile` are independent top-level request params in both cases, so nothing else about your setup changes.
+It's shared by everyone who picks the tile and is locked to read-only, so feel free to search it as much as you like — you can't affect anyone else's data. Here's the read-only token, if you want to poke at it directly (e.g. with `curl`) instead of going through Quepid:
 
-## Authentication
-
-Quepid can't do Vespa's default mTLS client-certificate auth from the browser or its own proxy — you'll need a **token-based data-plane client** instead.
-
-**Vespa Cloud**: add a token client to `services.xml`'s `<container>` and create the token's secret once in the Vespa Cloud console (Tenant → Account → Auth → Tokens):
-
-```xml
-<clients>
-  <client id="quepid-readonly" permissions="read">
-    <token id="your_token_id"/>
-  </client>
-</clients>
+```
+vespa_cloud_TR8wpJb6M2x0TltmxqTdupqA20rcAI5tAEfqHWbvsx5
 ```
 
-Then redeploy so the token client activates, and paste the console's one-time bearer secret into Quepid's **Custom Headers** field:
+For example:
 
-```json
-{"Authorization": "Bearer <token-secret-from-console>"}
+```bash
+curl "https://a119b8dc.eb5f2dd2.z.vespa-app.cloud/search/" \
+  -H "Authorization: Bearer vespa_cloud_TR8wpJb6M2x0TltmxqTdupqA20rcAI5tAEfqHWbvsx5" \
+  -G --data-urlencode 'yql=select * from movies where title contains "star" or overview contains "star"' \
+  --data-urlencode 'ranking.profile=bm25'
 ```
 
-**Self-hosted Vespa**: token-based clients work the same way on recent Vespa versions (`<token>` client auth isn't Cloud-exclusive) — configure one in `services.xml` and use the resulting secret the same way. If you're on an older Vespa version without token support, front it with a reverse proxy that injects the header, or restrict the query port at the network level instead (see SSH tunneling below).
+## Connecting your own Vespa app
 
-## Browser (CORS) vs Proxy Requests
+When you pick the **Vespa** tile and choose "Create a new Search Endpoint," you'll fill in a few fields:
 
-Vespa Cloud doesn't expose a simple CORS toggle to tenants the way self-hosted Elasticsearch/OpenSearch do. The simplest path — and what our own demo uses — is enabling Quepid's **Proxy Requests** option, so the request is made from Quepid's server rather than the browser, sidestepping CORS entirely and keeping your bearer token off the client.
+| Field | What to put there |
+|---|---|
+| **Endpoint URL** | Your app's search URL — see the shape below. |
+| **Custom Headers** | `{"Authorization": "Bearer <your-token>"}` — see [Getting a token](#getting-a-token-for-quepid) below. |
+| **Test Query** | Leave the default as-is — it's a lightweight check that just confirms Quepid can reach your app at all. |
+| **Title Field** / **ID Field** / **Additional Display Fields** | The names of fields in *your* documents — whatever your schema calls them (e.g. `title`, `overview`, `cast`). |
 
-If you're self-hosting Vespa and want the browser to talk to it directly instead, add a CORS filter chain to your `<container>` cluster in `services.xml` — see [Vespa's HTTP server/filter docs](https://docs.vespa.ai/en/jdisc/http-server-and-filters.html). This isn't something Vespa Cloud tenants can configure themselves.
+**Endpoint URL shape:**
 
-### Setup SSH Port Forwarding to a Locked Down Cluster
+```
+https://<app>.<tenant>.z.vespa-app.cloud/search/ (Vespa Cloud)
+http://<host>:8080/search/ (self-hosted)
+```
 
-Running self-hosted Vespa on a private network? Use a local SSH port forward into the query container and point Quepid at `http://localhost:8080/search/`:
+## Common problems
+
+**"We're not getting any search results from your Search API," even though your app is up.**
+Check your Endpoint URL ends in `/search/`, and that your query text actually matches something in your schema — the wizard's "ping it" link is a quick way to open the URL directly and see what Vespa itself returns.
+
+**You're seeing a `401` error, or the request seems to hang without ever coming back.**
+Vespa Cloud doesn't accept a plain username/password or API key the way some engines do — it needs a token set up on your app first. See [Getting a token](#getting-a-token-for-quepid) below.
+
+**Searches fail with a CORS error in the browser console, even though your token is correct.**
+Vespa Cloud has no simple "allow browser access" toggle the way some engines do. Turn on the wizard's **Proxy Requests** option instead — see [Connecting through a firewall or private network](#connecting-through-a-firewall-or-private-network) below.
+
+**"Already Rated Documents" or "Show only rated" comes up empty.**
+This usually means the **ID Field** in your case doesn't match how documents are actually identified in your schema. Vespa's own internal document ID (the long `id:namespace:doctype::key` string) usually isn't itself a searchable field — point ID Field at whichever of your schema's own fields holds each document's unique key instead (our demo uses `movie_id`, for example).
+
+**Your query works when typed as plain text but not as JSON, or vice versa.**
+Vespa accepts either its YQL query language (plain text, e.g. `select * from movies where title contains "star"`) or its JSON Query Language, and Quepid's Query Sandbox editor follows whichever one you're actually typing. If you switch styles partway through and things stop working, double check you haven't mixed the two together in the same query.
+
+## Getting a token for Quepid
+
+Vespa Cloud's default authentication (mutual TLS with a client certificate) isn't something Quepid — or any browser-based tool — can do. Instead, set up a **token-based client**, which is just a way of saying "let anyone with this one secret read (and only read) my app":
+
+1. In the Vespa Cloud console, go to **Tenant → Account → Auth → Tokens** and create a new token. Copy the secret it shows you — you only get to see it once.
+2. Add a read-only client to your app's `services.xml`, referencing that token's ID:
+
+   ```xml
+   <clients>
+     <client id="quepid-readonly" permissions="read">
+       <token id="your_token_id"/>
+     </client>
+   </clients>
+   ```
+
+3. Redeploy your app so the change takes effect.
+4. Paste the secret from step 1 into Quepid's **Custom Headers** field:
+
+   ```json
+   {"Authorization": "Bearer <token-secret-from-console>"}
+   ```
+
+Self-hosted Vespa supports the same kind of token client on recent versions — set one up in `services.xml` the same way. On an older version without token support, put a reverse proxy in front that adds the header for you, or lock down network access instead (see below).
+
+Whatever you paste into Custom Headers is visible, in plain text, to everyone on your team who can see that search endpoint — so it's worth giving Quepid a token that can only read, never write or delete.
+
+## Connecting through a firewall or private network
+
+If your Vespa app isn't reachable directly from the browser (Vespa Cloud's CORS restrictions, a private network, a locked-down VPC, etc.), turn on the wizard's **Proxy Requests** option — this routes the search request through the Quepid server instead of your browser, which also keeps your token from ever reaching browser-visible JavaScript. This is what our own demo above uses.
+
+If you're self-hosting Vespa and would rather the browser talk to it directly, you can add CORS support yourself — see [Vespa's HTTP server/filter documentation](https://docs.vespa.ai/en/jdisc/http-server-and-filters.html). This isn't something Vespa Cloud tenants can configure themselves.
+
+For a cluster on a genuinely private network with no public access at all, ask whoever manages it to set up an SSH tunnel for you, and point Quepid's Endpoint URL at `http://localhost:8080/search/` instead:
 
 ```
 ssh -i ~/.ssh/<gateway-machine-security-file>.pem -L8080:<vespa-host>:8080 <user>@<gateway-machine>
-```
-
-The `-L` parameter is critical, the `-i` is machine-dependent.
-
-## Demo Vespa Index with the TMDB Dataset
-
-We have a small Vespa Cloud app deployed with ~500 popular movies from the TMDB dataset — this is what the wizard's **Vespa** tile connects to with zero setup, using a shared, purpose-scoped, read-only token (query access only, no write/delete).
-
-* `https://a119b8dc.eb5f2dd2.z.vespa-app.cloud/search/` — schema `movies` (`title`, `overview`, `tagline`, `directors`, `cast`, `genres`, `release_date`, `poster_path`, `vote_average`, `vote_count`)
-
-Sample query pattern used by the demo (POST body, `id_field: movie_id` — Vespa's own envelope id like `id:movies:movies::603` isn't itself filterable, so the case's id field points at the schema's own `movie_id` attribute instead):
-
-```json
-{"yql": "select * from movies where title contains \"#$query##\" or overview contains \"#$query##\"", "ranking.profile": "bm25"}
 ```
