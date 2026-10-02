@@ -24,3 +24,6 @@ There are some blog posts that you may find valuable as well:
 * [Evaluating search in the era of semantic search and GenAI](https://docs.google.com/presentation/d/1D3gjJvbfHu6hwYW0DSlg2BefbOaMvfWpGEYgwMttavg/edit#slide=id.p)
 * [Creating Judgement Lists with Quepid](https://www.elastic.co/search-labs/blog/quepid-judgement-lists)
 * [How to securely hook up Quepid to Vespa](https://thesearchjuggler.com/how-to-securely-hook-up-quepid-to-vespa/)
+* [How to Evaluate Image Search in Qdrant Using Quepid (And the Hacks It Takes). Part 1 (No Hacks)
+](https://frutik.medium.com/how-to-evaluate-image-search-in-qdrant-using-quepid-and-the-hacks-it-takes-part-1-f8167ec5cba3)
+* [How to Evaluate Image Search in Qdrant Using Quepid (And the Hacks It Takes). Part 2(Hacks)](https://frutik.medium.com/how-to-evaluate-image-search-in-qdrant-using-quepid-and-the-hacks-it-takes-part-2-hacks-39ed553cd97a)
