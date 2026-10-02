@@ -2,6 +2,7 @@
 
 This page covers the **Qdrant** tile in Quepid's Create a Case wizard: connecting it to your own Qdrant cluster, and fixing the problems people run into most often.
 
+
 ## Try the demo first
 
 Pick the **Qdrant** tile and leave everything as-is — it's already pointed at a small, read-only demo movie collection we host (Qdrant Cloud, collection `tmdb`), so it works with zero setup:
@@ -11,6 +12,9 @@ https://e23a5023-4f5c-492e-baa4-5b8dccf08dca.europe-west6-0.gcp.cloud.qdrant.io/
 ```
 
 It's shared and locked to read-only, so search it as much as you like. Its API key is visible in the wizard's pre-filled **Custom Headers** field if you want to query it directly with `curl` instead of through Quepid.
+
+**NOTE:** You'll notice the demo uses bm25 instead of dense vector.  We are currently evaluating how to create the dense vector embeddings from a query string in Quepid and then pass that into Qdrant.
+
 
 ## Connecting your own Qdrant cluster
 
