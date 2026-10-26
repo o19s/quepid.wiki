@@ -51,10 +51,8 @@ docker push o19s/quepid:latest
 7. Build the macOS app on a Mac, using the same release tag and the Ruby version required by that tag:
 
    ```sh
-   git fetch --tags
-   git worktree add --detach ../quepid-release "v$QUEPID_VERSION"
    cd ../quepid-desktop
-   ruby scripts/build.rb --source ../quepid-release --ruby /path/to/matching/ruby --version "$QUEPID_VERSION" --dmg
+   ruby scripts/build.rb --source ../quepid --ruby /Users/epugh/.asdf/installs/ruby/4.0.9 --version "$QUEPID_VERSION" --dmg
    ruby scripts/smoke.rb dist/Quepid.app
    ```
    Open `dist/Quepid.app` and check it works. Distribute `dist/Quepid.dmg` after signing and notarization; see the desktop README's Public distribution section.
