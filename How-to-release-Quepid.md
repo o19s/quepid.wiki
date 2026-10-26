@@ -31,13 +31,17 @@ docker push o19s/quepid:latest
 
    **SQLite:**
    ```
-   docker run -d -p 3080:3000 -e RAILS_ENV=production \
+   docker run -d -p 3080:3000 --name quepid-sqlite -e RAILS_ENV=production \
      -e SECRET_KEY_BASE=$(openssl rand -hex 64) \
      -e DATABASE_URL=sqlite3:storage/production.sqlite3 \
      -e RAILS_SERVE_STATIC_FILES=true -e PORT=3000 \
      o19s/quepid:$QUEPID_VERSION
    ```
    Confirm it boots, `db:setup` runs cleanly against a fresh volume, and you can sign up/log in at http://localhost:3080.
+
+   Then stop it via `docker stop quepid-sqlite`.
+
+
 
    **MySQL:**
    Bring up `docker-compose.prod.yml` (pointed at the new tag) and confirm the same - fresh `db:setup`, sign up, log in.
