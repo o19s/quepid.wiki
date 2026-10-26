@@ -48,7 +48,18 @@ docker push o19s/quepid:latest
 
 6. Update the [Chorus](https://github.com/querqy/chorus) Docker Compose script for the new version.   This is a great "last chance" option to test the release version of Quepid.  Recommended if you have migrations or other setup changes in a release.  See the lessons learned from releases 6.3.1.1 and 6.3.1.2 ;-)
 
-7. Make an announcement on Relevance Slack #quepid channel and on Twitter to [@quepid_search](https://twitter.com/quepid_search).
+7. Build the macOS app on a Mac, using the same release tag and the Ruby version required by that tag:
+
+   ```sh
+   git fetch --tags
+   git worktree add --detach ../quepid-release "v$QUEPID_VERSION"
+   cd ../quepid-desktop
+   ruby scripts/build.rb --source ../quepid-release --ruby /path/to/matching/ruby --version "$QUEPID_VERSION" --dmg
+   ruby scripts/smoke.rb dist/Quepid.app
+   ```
+   Open `dist/Quepid.app` and check it works. Distribute `dist/Quepid.dmg` after signing and notarization; see the desktop README's Public distribution section.
+
+8. Make an announcement on Relevance Slack #quepid channel and on Twitter to [@quepid_search](https://twitter.com/quepid_search).
 
 
 
